@@ -1,0 +1,10 @@
+{
+  "name": "naufrages",
+  "version": "39.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "test": "node test/regles.test.js && node test/tempete.test.js",
+    "bots": "node test/bots.js 100"
+  }
+}
