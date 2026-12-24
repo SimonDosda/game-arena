@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Game Arena</title>
+<meta name="description" content="Des petits jeux à jouer directement dans le navigateur.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f2fbfa;--dim:#a9cfd0;--bg:#0a3640;--panel:#0e4350;--hot:#ff7a59;--sun:#ffd873}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 17px/1.45 Fredoka,"Trebuchet MS",sans-serif}
+main{max-width:1000px;margin:auto;padding:clamp(32px,8vw,80px) 20px}
+h1{margin:0;font-size:clamp(40px,9vw,68px);line-height:1.05;font-weight:600}
+header p{margin:10px 0 36px;color:var(--dim);font-size:19px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px}
+li a{display:flex;flex-direction:column;height:100%;background:var(--panel);border-radius:22px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .15s}
+li a:hover{transform:translateY(-4px)}
+li a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+li svg{display:block;width:100%}
+li div{padding:16px 20px 20px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
+h2{margin:0;font-size:25px;line-height:1.15;font-weight:600}
+li p{margin:8px 0 18px;color:var(--dim)}
+.go{margin-top:auto;background:var(--hot);color:#3a0f04;font-weight:600;border-radius:12px;padding:10px 22px}
+@media(prefers-reduced-motion:reduce){li a{transition:none}}
+</style></head><body>
+<main>
+<header><h1>Game Arena</h1><p>Des petits jeux à jouer directement dans le navigateur.</p></header>
+<ul>
+<!-- Un jeu = un <li> pointant vers son dossier -->
+<li><a href="naufrages/">
+<svg viewBox="0 0 320 170" aria-hidden="true"><path fill="#3fb8bd" d="M0 0h320v170H0z"/><ellipse cx="160" cy="92" rx="122" ry="62" fill="#7fdcd3"/><ellipse cx="160" cy="90" rx="96" ry="46" fill="#f3dfa6"/><ellipse cx="156" cy="85" rx="70" ry="31" fill="#6fb56a"/><g fill="#3d8650"><circle cx="118" cy="78" r="13"/><circle cx="136" cy="70" r="14"/><circle cx="152" cy="80" r="11"/></g><path fill="#ff7a59" d="m190 68 19 24h-38z"/><path fill="#7a4a2b" d="M185 92l5-12 5 12zM248 128h46l-9 13h-28z"/><path fill="#f2fbfa" d="M270 92v32h-20zM274 98v26h15z"/></svg>
+<div><h2>Les naufragés</h2><p>Survie et stratégie : quatre rescapés sur une île doivent construire un bateau et repartir, entre les tempêtes et les sangliers.</p><span class="go">Jouer</span></div>
+</a></li>
+</ul>
+</main>
+</body></html>
