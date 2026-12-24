@@ -302,6 +302,9 @@ fishMin: 70,                          // poissons du plus petit banc ; ils ne se
   function store(s, r, n, first) { // range n unités dans les réserves qui ont de la place ; renvoie ce qui a été rangé
     let left = n; for (const b of [...(first ? [first] : []), ...huts(s, r)]) { const k = Math.min(left, room(b)); if (k > 0) { b.st = (b.st || 0) + k; s.res[r] += k; left -= k; } } return n - left;
   }
+  function tidy(s) { // le camp ne compte pas comme stockage : son tas est rangé dès qu'un bâtiment a de la place
+    for (const r of ['food', 'water', 'wood', 'stone']) { let n = inCamp(s, r); if (n > 1e-9) for (const b of huts(s, r)) { const k = Math.min(n, room(b)); if (k > 0) { b.st = (b.st || 0) + k; n -= k; } } }
+  }
   const blocked = (s, b) => room(b) <= 1e-9;
   function take(s, r, n) {
     n = Math.min(n, s.res[r]); const c = Math.min(n, inCamp(s, r)); s.res[r] -= n; n -= c; const H = huts(s, r).filter(b => b.st > 0);
@@ -464,6 +467,7 @@ function endIntro(s) {
     const jobs = pending(s);
     if (jobs.length) for (const b of jobs) { const h = here(s, b); if (!h) continue; const w = h * dt * eff(s); if (b.raze) { b.raze -= w; if (b.raze <= 1e-9) { remove(s, b); log(s, DEF[b.k].name + ' : démontage terminé.'); } } else if (!b.dmg && !b.todo && b.upg) { b.upg -= w; if (b.upg <= 1e-9) { delete b.upg; b.up = lvl(b) + 1; if (b.k === 'camp') { s.newAge = b.up; log(s, CFG.ages[b.up].home + ' terminée : le ' + CFG.ages[b.up].name.toLowerCase() + ' est né !', 'good'); } else log(s, DEF[b.k].name + ' : niveau ' + (b.up + 1) + ' !', 'good'); } } else if (!b.dmg && !b.todo && stage(s, b)) { s.secProg += w; if (stage(s, b) <= 1e-9) { s.secProg = 0; s.secPaid = false; s.sections++; log(s, boatDone(s) ? 'Le bateau est terminé ! Il peut emmener tout le monde.' : 'Bateau : ' + CFG.boat[s.sections - 1] + ', c’est fait.', 'good'); } }
       else if (b.dmg) { b.dmg = Math.max(0, b.dmg - w); if (!b.dmg) log(s, DEF[b.k].name + ' : réparation terminée.'); } else { b.todo = Math.max(0, b.todo - w); if (!b.todo) { if (free(s) && DEF[b.k].max) b.w = 1; log(s, DEF[b.k].name + ' : construction terminée' + (b.w ? ', une personne s’y met.' : '.'), 'good'); if (b.k === 'vigie') for (const n of near(b.i, 5)) reveal(s, n); } } }
+    if (!s.intro) tidy(s);
     for (const b of s.b) if (b.k === 'vigie' && works(b)) falcons(s, b); // même sans personne, pour que le faucon rentre
     // production
     for (const b of s.b) {
