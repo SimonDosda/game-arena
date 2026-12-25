@@ -1,6 +1,6 @@
 {
   "name": "naufrages",
-  "version": "42.0.0",
+  "version": "43.0.0",
   "private": true,
   "scripts": {
     "build": "node build.js",
