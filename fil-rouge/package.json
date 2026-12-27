@@ -1,0 +1,9 @@
+{
+  "name": "fil-rouge",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node test/regles.test.js && node test/salon.test.js",
+    "bots": "node test/bots.js 200"
+  }
+}
