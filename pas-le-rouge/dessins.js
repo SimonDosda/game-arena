@@ -51,6 +51,8 @@
 <path fill="${skin}" stroke="${K}" stroke-width="5" d="M0-46c34 0 54 20 54 47S34 46 0 46-54 28-54 1s20-47 54-47z"/><g fill="${K}"><ellipse cx="-21" cy="2" rx="16" ry="19" transform="rotate(28 -21 2)"/><ellipse cx="21" cy="2" rx="16" ry="19" transform="rotate(-28 21 2)"/></g>${f[0]}
 <path fill="${K}" d="M-7 13c4-3 10-3 14 0 1 4-4 8-7 8s-8-4-7-8z"/>${f[1]}${S ? '' : `<g fill="#ff9fb2" opacity=".8"><circle cx="-40" cy="21" r="6.500"/><circle cx="40" cy="21" r="6.500"/></g>`}${L.on}${S ? `<g class="fumee" fill="#fff" stroke="${K}" stroke-width="4"><circle cx="-10" cy="-62" r="6"/><circle cx="2" cy="-74" r="8"/></g>` : ''}</g>`;
   }
+  // Autour de la caméra : les oreilles derrière, le contour et l'accessoire devant
+  const cadre = look => { const L = LOOKS[look] || LOOKS[0], v = 'viewBox="-66 -80 142 130" aria-hidden="true"'; return [`<svg ${v}><circle cx="-38" cy="-33" r="19.500" fill="${K}"/><circle cx="38" cy="-33" r="19.500" fill="${K}"/><circle cx="-38" cy="-33" r="8" fill="${L.c}"/><circle cx="38" cy="-33" r="8" fill="${L.c}"/></svg>`, `<svg ${v}><ellipse class="bord" rx="54" ry="46" fill="none" stroke="${K}" stroke-width="5"/><g transform="translate(0 -5)">${L.on}</g></svg>`] };
   const panda = (look, m) => `<svg class="panda ${m}" viewBox="-66 -80 142 130" aria-hidden="true">${head(look, m)}</svg>`;
   const pads = '<g fill="#ffb3c4"><ellipse cy="5" rx="9.500" ry="7.500"/><circle cx="-11" cy="-6" r="4"/><circle cy="-10.500" r="4"/><circle cx="11" cy="-6" r="4"/></g>';
   const paw = (x, y, a, s = 1) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><ellipse rx="22" ry="20" fill="${K}"/>${pads}</g>`;
@@ -79,5 +81,5 @@
   // Vignette pour la page d'accueil de Game Arena
   const card = () => `<svg viewBox="-180 -36 760 403.750" aria-hidden="true"><path fill="#ff9d2e" d="M-180-36h760v404h-760z"/><g fill="#ffb14d">${Array.from({ length: 12 }, (_, i) => { const p = a => `${Math.round(200 + 700 * Math.cos(a))} ${Math.round(170 + 700 * Math.sin(a))}`, t = i * Math.PI / 6; return `<path d="M200 170L${p(t)} ${p(t + Math.PI / 12)}z"/>` }).join('')}</g>${inner()}</svg>`;
   root.Bombe = { svg, scene, card, HUMEURS: Object.keys(FACE) };
-  root.Panda = { svg: panda, full, LOOKS: LOOKS.length, HUMEURS: Object.keys(MUG) };
+  root.Panda = { svg: panda, full, cadre, LOOKS: LOOKS.length, HUMEURS: Object.keys(MUG) };
 })(typeof window === 'undefined' ? globalThis : window);
