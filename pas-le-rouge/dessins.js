@@ -38,10 +38,9 @@
   const pe = (x, dx, dy, r = 5) => `<circle cx="${x}" cy="0" r="10.500" fill="#fff"/><circle cx="${x + dx}" cy="${dy}" r="${r}" fill="${K}"/><circle cx="${x + dx + 1.800}" cy="${dy - 2}" r="1.700" fill="#fff"/>`;
   const line = (d, w = 4) => `<path fill="none" stroke="${K}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`, arc = d => `<path fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" d="${d}"/>`;
   const lid = (x, a) => `<path transform="rotate(${a} ${x} 0)" fill="${K}" d="M${x - 13}-13h26v9h-26z"/>`;
-  const fang = '<path fill="#fff" stroke="#2a1a3e" stroke-width="2.500" stroke-linejoin="round" d="m4 28 4 8 5-10z"/>';
   const MUG = { // yeux, puis bouche
-    malin: [pe(-20, 4, 1) + pe(20, 4, 1) + lid(-20, 14) + lid(20, -14), fang + line('M-12 24c10 7 24 6 33-3')],
-    joue: [pe(-20, 1, 4) + pe(20, -1, 4), line('M-12 24c8 5 18 5 26 0') + `<path fill="#ff7a8a" stroke="${K}" stroke-width="3.500" d="M4 26h12v6a6 6 0 0 1-12 0z"/>`],
+    malin: [pe(-20, 4, 1) + pe(20, 4, 1) + lid(-20, 14) + lid(20, -14), `<g transform="rotate(-10 10 27)"><path fill="#ff7a8a" stroke="${K}" stroke-width="3.500" stroke-linejoin="round" d="M1 26h17v9a8.500 8.500 0 0 1-17 0z"/><path stroke="${K}" stroke-width="2" stroke-linecap="round" opacity=".55" d="M9.500 28v7"/></g>` + line('M-13 23c10 7 25 6 34-4')],
+    joue: [pe(-20, 4, 4, 5.5) + pe(20, -4, 4, 5.5) + lid(-20, 9) + lid(20, -9), line('M-6 28c4 2 9 2 13-1M10 23c2 1 3 3 3 5') + `<path fill="#7fdcf5" stroke="${K}" stroke-width="3" stroke-linejoin="round" d="M45-14c5 7 7 10 7 13a7 7 0 0 1-14 0c0-3 2-6 7-13z"/>`],
     oups: [pe(-20, 0, 0, 3) + pe(20, 0, 0, 3), `<path fill="#fff" stroke="${K}" stroke-width="4" stroke-linejoin="round" d="M-15 25c8-4 22-4 30 0 2 4 1 8-2 11-8 2-18 2-26 0-3-3-4-7-2-11z"/>` + line('M-5 23v13M5 23v13M-15 30h30', 2.500)],
     joie: [arc('M-29 3c3-10 15-10 18 0') + arc('M11 3c3-10 15-10 18 0'), `<path fill="${K}" stroke="${K}" stroke-width="4" stroke-linejoin="round" d="M-15 22c10 3 20 3 30 0 0 12-6 18-15 18s-15-6-15-18z"/><path fill="#ff7a8a" d="M-8 34c5-5 11-5 16 0-4 4-12 4-16 0z"/>`],
     suie: [pe(-20, 0, 3, 4) + pe(20, 0, 3, 4) + `<path fill="${K}" d="M-32-12h24v11h-24zM8-12h24v11H8z"/>`, line('M-10 29c6-6 14-6 20 0')]
