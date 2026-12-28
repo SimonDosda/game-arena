@@ -7,26 +7,30 @@
   // green = fils verts, fuse = ratés permis, moves = tours de marge (voir movesFor),
   // dark = pas d'indice au départ, blur = les étiquettes ne disent que pair ou impair.
   const LEVELS = [
-    { name: 'Le pétard mouillé', n: 6, fuse: 3, tip: 'Pour apprendre : que des fils numérotés, aucun piège.' },
-    { name: 'Le serpentin', n: 8, fuse: 3, tip: 'Plus de fils, toujours aucun piège.' },
-    { name: 'La chandelle romaine', n: 8, red: [1, 1], fuse: 3, tip: 'Un fil rouge est caché quelque part. Celui qui le coupe fait tout sauter.' },
-    { name: 'Le soleil tournant', n: 10, red: [1, 2], green: 1, fuse: 3, tip: 'Deux emplacements possibles pour le fil rouge, et un fil vert qui rend un fusible.' },
-    { name: 'La fontaine d’argent', n: 10, red: [2, 2], green: 1, fuse: 3, tip: 'Deux fils rouges, à des endroits connus.' },
-    { name: 'La nuit noire', n: 8, red: [1, 2], fuse: 4, dark: true, tip: 'Personne ne donne d’indice au départ.' },
-    { name: 'La mèche courte', n: 8, red: [1, 1], fuse: 3, moves: 1, tip: 'Le nombre de tours est compté.' },
-    { name: 'L’encre qui bave', n: 8, red: [1, 2], green: 1, fuse: 4, blur: true, tip: 'Les étiquettes disent seulement « pair » ou « impair ».' },
-    { name: 'Le chrysanthème', n: 10, red: [3, 4], green: 2, fuse: 3, tip: 'Trois fils rouges pour quatre emplacements.' },
-    { name: 'Le bouquet final', n: 10, red: [3, 5], green: 2, fuse: 3, moves: 4, tip: 'Trois fils rouges, cinq emplacements, et les tours sont comptés.' }
+    { name: 'Le pétard mouillé', n: 12, red: [1, 1], fuse: 2, tip: 'Un seul fil rouge, et on sait où il est rangé.' },
+    { name: 'Le serpentin', n: 12, red: [1, 2], green: 1, fuse: 2, tip: 'Un fil rouge pour deux emplacements, et un fil vert qui rend un fusible.' },
+    { name: 'La chandelle romaine', n: 12, red: [2, 2], green: 1, fuse: 2, tip: 'Deux fils rouges, à des endroits connus.' },
+    { name: 'Le soleil tournant', n: 12, red: [2, 3], green: 2, fuse: 2, tip: 'Deux fils rouges pour trois emplacements.' },
+    { name: 'La nuit noire', n: 12, red: [2, 3], green: 1, fuse: 3, dark: true, tip: 'Personne ne donne d’indice au départ.' },
+    { name: 'La fontaine d’argent', n: 12, red: [3, 3], green: 2, fuse: 2, tip: 'Trois fils rouges, à des endroits connus.' },
+    { name: 'La mèche courte', n: 12, red: [2, 3], green: 1, fuse: 2, moves: 2, tip: 'Le nombre de tours est compté.' },
+    { name: 'L’encre qui bave', n: 12, red: [2, 3], green: 1, fuse: 3, blur: true, tip: 'Les étiquettes disent seulement « pair » ou « impair ».' },
+    { name: 'Le chrysanthème', n: 12, red: [3, 5], green: 2, fuse: 2, tip: 'Trois fils rouges pour cinq emplacements.' },
+    { name: 'Le bouquet final', n: 12, red: [4, 6], green: 3, fuse: 2, moves: 4, tip: 'Quatre fils rouges, six emplacements, et les tours sont comptés.' }
   ];
 
-  // Outils : un par joueur, une fois par bombe, pendant son tour, sans le terminer.
+  // Outils, à utiliser pendant son tour, sans le terminer. perso : peut être l'outil personnel d'un joueur.
+  // Les autres (et ceux-là aussi) vont dans la caisse commune : chacun est rangé sous un numéro et se débloque à la première paire coupée.
   const GEAR = {
-    gants: { name: 'Gants isolants', does: 'Ta prochaine coupe ne risque rien : ni fusible perdu, ni explosion.' },
-    pince: { name: 'Pince double', does: 'Ta prochaine coupe vise deux fils voisins : il suffit que l’un des deux soit le bon.' },
-    etiquette: { name: 'Étiquette', does: 'Montre à tous le numéro d’un de tes fils.' },
-    radio: { name: 'Radio', does: 'Choisis un numéro : chacun dit combien il en a encore.' },
-    stetho: { name: 'Stéthoscope', does: 'Choisis deux fils voisins : tout le monde sait s’ils sont identiques ou non.' },
-    lampe: { name: 'Lampe', does: 'Choisis un joueur : tout le monde sait combien il a de fils rouges.' }
+    pince: { perso: true, name: 'Pince double', does: 'Ta prochaine coupe vise deux fils voisins : il suffit que l’un des deux soit le bon.' },
+    gants: { perso: true, name: 'Gants isolants', does: 'Ta prochaine coupe ne risque rien : ni fusible perdu, ni explosion.' },
+    etiquette: { perso: true, name: 'Étiquette', does: 'Montre à tous le numéro d’un de tes fils.' },
+    radio: { perso: true, name: 'Radio', does: 'Choisis un numéro : chacun dit combien il en a encore.' },
+    stetho: { perso: true, name: 'Stéthoscope', does: 'Choisis deux fils voisins : tout le monde sait s’ils sont identiques ou non.' },
+    lampe: { perso: true, name: 'Lampe', does: 'Choisis un joueur : tout le monde sait combien il a de fils rouges.' },
+    thermo: { perso: true, name: 'Thermomètre', does: 'Choisis un fil d’un coéquipier : tout le monde sait s’il est dans la petite ou la grande moitié.' },
+    fusible: { name: 'Fusible de secours', does: 'L’équipe gagne un fusible.' },
+    pile: { name: 'Pile neuve', does: 'Un joueur peut réutiliser son outil personnel.' }
   };
 
   function rnd(s) { // mulberry32
@@ -39,14 +43,15 @@
   // Rang sur le râtelier : 5, puis vert « après 5 », puis rouge « entre 5 et 6 »
   const rank = w => w.v + (w.k === 'g' ? .25 : w.k === 'r' ? .5 : 0);
 
-  function create(seed, level, gear) {
+  // gear : l'outil personnel de chaque joueur (ou null) ; box : les outils mis dans la caisse commune
+  function create(seed, level, gear, box = []) {
     const L = LEVELS[level], n = gear.length;
     if (!L || n < 2 || n > MAXP) throw Error('partie impossible');
-    const s = { v: 1, rng: seed | 0, level, n, racks: [], phase: L.dark ? 'play' : 'hint', turn: 0, fuse: fuseFor(level, n), moves: null, reds: [], gear: gear.slice(), used: gear.map(() => false), armed: null, hinted: gear.map(() => false), know: gear.map(() => ({})), redCount: gear.map(() => null), ev: null, log: [], tick: 0, why: null };
+    const s = { v: 1, rng: seed | 0, level, n, racks: [], phase: L.dark ? 'play' : 'hint', turn: 0, fuse: fuseFor(level, n), moves: null, reds: [], gear: gear.slice(), used: gear.map(g => !g), box: [], armed: null, hinted: gear.map(() => false), know: gear.map(() => ({})), redCount: gear.map(() => null), ev: null, log: [], tick: 0, why: null };
     const pool = [];
     for (const v of range(1, L.n)) for (let c = 0; c < COPIES; c++) pool.push({ k: 'b', v });
     if (L.red) { s.reds = shuffle(s, range(1, L.n - 1)).slice(0, L.red[1]); s.reds.slice(0, L.red[0]).forEach(v => pool.push({ k: 'r', v })); s.reds.sort((a, b) => a - b) }
-    for (let c = 0; c < (L.green || 0); c++) pool.push({ k: 'g', v: 1 + Math.floor(rnd(s) * L.n) });
+    shuffle(s, range(1, L.n)).slice(0, L.green || 0).forEach(v => pool.push({ k: 'g', v })); // jamais deux verts au même rang
     shuffle(s, pool);
     // À deux, chacun tient deux râteliers : sinon chacun déduirait tout le jeu de l'autre.
     const R = n === 2 ? 4 : n, first = Math.floor(rnd(s) * R);
@@ -54,13 +59,14 @@
     pool.forEach((w, i) => s.racks[(first + i) % R].w.push({ ...w, cut: false, tag: null }));
     s.racks.forEach(r => r.w.sort((a, b) => rank(a) - rank(b)));
     s.turn = Math.floor(rnd(s) * n);
+    const spots = shuffle(s, range(1, L.n)); s.box = box.slice(0, L.n).map((g, i) => ({ g, v: spots[i], open: false, used: false })).sort((a, b) => a.v - b.v);
     if (L.moves) s.moves = movesFor(level, n);
     settle(s);
     return s;
   }
-  // Il faut au plus deux coupes réussies par numéro : la marge couvre les ratés. À 4 ou 5, chacun en sait moins, donc un fusible de plus.
+  // Il faut au plus deux coupes réussies par numéro : la marge couvre les ratés. À 4 ou 5, chacun en sait moins, donc un ou deux fusibles de plus.
   const movesFor = (level, n) => LEVELS[level].n * 2 + LEVELS[level].moves + (n < 4 ? 0 : 2);
-  const fuseFor = (level, n) => LEVELS[level].fuse + (n < 4 ? 0 : 1);
+  const fuseFor = (level, n) => LEVELS[level].fuse + Math.max(0, n - 3);
 
   const mine = (s, p) => s.racks.flatMap((r, ri) => r.p === p ? r.w.map((w, i) => ({ w, r: ri, i })) : []);
   const live = (s, p) => mine(s, p).filter(o => !o.w.cut);
@@ -72,6 +78,8 @@
 
   // Celui qui n'a plus de fil numéroté montre ce qui lui reste et ne joue plus.
   function settle(s) { for (let p = 0; p < s.n; p++) if (!blues(s, p).length) live(s, p).forEach(o => o.w.tag = o.w.k) }
+  // Une première paire coupée ouvre l'outil rangé sous ce numéro
+  function unlock(s, e) { const o = s.box.filter(b => !b.open && left(s, b.v) <= COPIES - 2); if (o.length) { o.forEach(b => b.open = true); e.open = o.map(b => b.g) } return e }
   function emit(s, e) { s.ev = { ...e, id: ++s.tick }; s.log.push(s.ev); if (s.log.length > 60) s.log.shift() }
   function cutWire(s, r, i) {
     const w = s.racks[r].w[i], k = s.know[s.racks[r].p]; w.cut = true;
@@ -112,7 +120,7 @@
     if (a.t === 'solo') {
       if (!soloOf(s, p).includes(a.v)) return 'Il en reste chez quelqu’un d’autre.';
       const o = blues(s, p).filter(o => o.w.v === a.v); o.forEach(x => cutWire(s, x.r, x.i));
-      emit(s, { t: 'solo', by: p, v: a.v, at: o.map(x => [x.r, x.i]) }); endTurn(s); return '';
+      emit(s, unlock(s, { t: 'solo', by: p, v: a.v, at: o.map(x => [x.r, x.i]) })); endTurn(s); return '';
     }
     if (a.t === 'cut' || a.t === 'green') {
       if (!w || rack.p === p) return 'Choisis le fil d’un coéquipier.';
@@ -138,12 +146,21 @@
         const i = idx.find(i => rack.w[i].k !== 'r' && rack.w[i].tag == null) ?? idx.find(i => rack.w[i].k !== 'r') ?? a.i;
         miss(s, a.r, i, safe); e.at = [[a.r, i]]; e.tag = rack.w[i].tag;
       }
-      emit(s, e); endTurn(s); return '';
+      emit(s, unlock(s, e)); endTurn(s); return '';
     }
     if (a.t === 'gear') {
-      const g = s.gear[p]; if (s.used[p]) return 'Ton outil a déjà servi.';
-      const e = { t: 'gear', g, by: p };
-      if (g === 'gants' || g === 'pince') s.armed = g;
+      const b = a.b == null ? null : Number.isInteger(a.b) ? s.box[a.b] : undefined; if (b === undefined) return 'Outil inconnu.';
+      if (b ? b.used : s.used[p]) return 'Cet outil a déjà servi.'; if (b && !b.open) return `Il faut d’abord couper une paire de ${b.v}.`;
+      const g = b ? b.g : s.gear[p], e = { t: 'gear', g, by: p, box: !!b };
+      if (g === 'gants' || g === 'pince') { if (s.armed) return 'Coupe d’abord un fil avec l’outil en main.'; s.armed = g }
+      else if (g === 'fusible') s.fuse++;
+      else if (g === 'pile') {
+        if (!Number.isInteger(a.p) || !s.gear[a.p] || !s.used[a.p]) return 'Choisis un joueur dont l’outil a déjà servi.';
+        s.used[a.p] = false; e.p = a.p;
+      } else if (g === 'thermo') {
+        if (!w || rack.p === p || w.cut || w.th || w.tag != null) return 'Choisis un fil encore inconnu chez un coéquipier.';
+        w.th = w.v <= L.n / 2 ? 'bas' : 'haut'; Object.assign(e, { r: a.r, i: a.i, th: w.th, at: [[a.r, a.i]] });
+      }
       else if (g === 'etiquette') {
         if (!w || rack.p !== p || w.cut || w.k !== 'b') return 'Choisis un de tes fils numérotés.';
         if (w.tag === w.v) return 'Ce fil a déjà son étiquette.';
@@ -159,7 +176,7 @@
         if (!Number.isInteger(a.p) || a.p < 0 || a.p >= s.n || a.p === p) return 'Choisis un coéquipier.';
         e.p = a.p; e.n = s.redCount[a.p] = live(s, a.p).filter(o => o.w.k === 'r').length;
       } else return 'Outil inconnu.';
-      s.used[p] = true; emit(s, e); return '';
+      if (b) b.used = true; else s.used[p] = true; emit(s, e); return '';
     }
     return 'Action inconnue.';
   }
@@ -168,9 +185,9 @@
   function view(s, p) {
     const over = s.phase === 'won' || s.phase === 'lost', L = LEVELS[s.level];
     return {
-      you: p, level: s.level, n: s.n, phase: s.phase, turn: s.turn, fuse: s.fuse, moves: s.moves, reds: s.reds, gear: s.gear, used: s.used, armed: s.armed, hinted: s.hinted, know: s.know, redCount: s.redCount, ev: s.ev, log: s.log.slice(-25), why: s.why,
+      you: p, level: s.level, n: s.n, phase: s.phase, turn: s.turn, fuse: s.fuse, moves: s.moves, reds: s.reds, gear: s.gear, used: s.used, box: s.box, armed: s.armed, hinted: s.hinted, know: s.know, redCount: s.redCount, ev: s.ev, log: s.log.slice(-25), why: s.why,
       left: range(1, L.n).map(v => left(s, v)), solo: s.phase === 'play' ? soloOf(s, p) : [],
-      racks: s.racks.map(r => ({ p: r.p, links: r.links, w: r.w.map(w => r.p === p || over || w.cut ? { k: w.k, v: w.k === 'b' ? w.v : null, cut: w.cut, tag: w.tag } : { k: null, v: null, cut: false, tag: w.tag }) }))
+      racks: s.racks.map(r => ({ p: r.p, links: r.links, w: r.w.map(w => r.p === p || over || w.cut ? { k: w.k, v: w.k === 'b' ? w.v : null, cut: w.cut, tag: w.tag, th: w.th } : { k: null, v: null, cut: false, tag: w.tag, th: w.th }) }))
     };
   }
 
@@ -188,7 +205,7 @@
     }
     const wR = reds > 0 ? reds / v.reds.length : 0, wG = greens > 0 ? greens / L.n : 0;
     const ways = (c, u) => c.k === 'b' ? C(c.pool, u) : u === 0 ? 1 : u === 1 ? (c.k === 'r' ? wR : wG) : 0;
-    const fits = (w, c) => { const q = known(w); if (q) return q.k === c.k && (q.v == null || q.v === c.v); if (w.tag === 'r' || w.tag === 'g') return c.k === w.tag; if (w.tag === 'pair' || w.tag === 'impair') return c.k === 'b' && (c.v % 2 ? 'impair' : 'pair') === w.tag; return true };
+    const fits = (w, c) => { if (w.th && (c.v <= L.n / 2 ? 'bas' : 'haut') !== w.th) return false; const q = known(w); if (q) return q.k === c.k && (q.v == null || q.v === c.v); if (w.tag === 'r' || w.tag === 'g') return c.k === w.tag; if (w.tag === 'pair' || w.tag === 'impair') return c.k === 'b' && (c.v % 2 ? 'impair' : 'pair') === w.tag; return true };
     const fixed = w => !!known(w) || w.tag === 'r' || w.tag === 'g';
     return v.racks.map(r => {
       if (r.p === v.you) return null;
@@ -211,8 +228,11 @@
     const count = x => own.filter(o => o.v === x).length;
     if (v.phase === 'hint') { const o = own.slice().sort((a, b) => count(b.v) - count(a.v) || Math.abs(b.v - v.left.length / 2) - Math.abs(a.v - v.left.length / 2))[0]; return { t: 'hint', r: o.r, i: o.i } }
     if (v.solo.length) return { t: 'solo', v: v.solo[0] };
-    const g = v.used[p] ? null : v.gear[p], free = own.filter(o => typeof o.tag !== 'number');
-    if (g === 'etiquette' && free.length) { const o = free.sort((a, b) => count(b.v) - count(a.v))[0]; return { t: 'gear', r: o.r, i: o.i } }
+    // Ses outils sous la main : le sien, et ceux de la caisse déjà débloqués
+    const tools = [...(v.used[p] ? [] : [{ g: v.gear[p], a: { t: 'gear' } }]), ...v.box.flatMap((b, i) => b.open && !b.used ? [{ g: b.g, a: { t: 'gear', b: i } }] : [])], has = g => tools.find(o => o.g === g)?.a, free = own.filter(o => typeof o.tag !== 'number');
+    if (has('fusible')) return has('fusible');
+    const tired = v.gear.findIndex((g, q) => g && v.used[q]); if (has('pile') && tired >= 0) return { ...has('pile'), p: tired };
+    if (has('etiquette') && free.length) { const o = free.sort((a, b) => count(b.v) - count(a.v))[0]; return { ...has('etiquette'), r: o.r, i: o.i } }
     const O = odds(v), vals = [...new Set(own.map(o => o.v))], pincer = v.armed === 'pince', safe = v.armed === 'gants', best = double => {
       let top = null;
       O.forEach((o, r) => o && o.forEach((q, i) => {
@@ -228,7 +248,18 @@
       return top;
     };
     const m = best(pincer) || best(false);
-    if ((g === 'gants' || g === 'pince') && m.P < .55 && !v.armed && (g === 'gants' || best(true))) return { t: 'gear' };
+    if (!m) { // ne devrait pas arriver : plutôt un coup au hasard qu'une partie bloquée
+      for (const [r, k] of v.racks.entries()) if (k.p !== p) for (const [i, w] of k.w.entries()) if (!w.cut && w.tag !== 'r' && (!pincer || nextLive(k, i) >= 0)) for (const x of vals) if (w.tag == null || w.tag === x || w.tag === (x % 2 ? 'impair' : 'pair')) return { t: 'cut', r, i, v: x };
+      return { t: 'green', ...v.racks.flatMap((k, r) => k.p === p ? [] : k.w.map((w, i) => ({ r, i, w })).filter(o => !o.w.cut && o.w.tag !== 'r').map(({ r, i }) => ({ r, i })))[0] };
+    }
+    if (m.P < .6 && !v.armed) {
+      if (has('radio') && m.a.v && !v.know.some(k => k[m.a.v]?.exact)) return { ...has('radio'), v: m.a.v };
+      if (has('thermo')) { // le fil dont on sait le moins de quelle moitié il est
+        let t = null; O.forEach((o, r) => o && o.forEach((q, i) => { const w = v.racks[r].w[i]; if (w.cut || w.th || w.tag != null) return; let low = 0; for (const x in q.b) if (+x <= v.left.length / 2) low += q.b[x]; const d = Math.abs(low - .5); if (!t || d < t.d) t = { d, r, i } }));
+        if (t && t.d < .35) return { ...has('thermo'), r: t.r, i: t.i };
+      }
+      if (has('pince') && best(true)) return has('pince'); if (has('gants')) return has('gants');
+    }
     return m.a;
   }
 

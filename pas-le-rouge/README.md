@@ -6,8 +6,8 @@ L'un crée un salon et donne le code (ou le lien) aux autres. Chaque joueur a so
 
 | Fichier | Rôle |
 | --- | --- |
-| `sim.js` | Les règles et le robot. Les bombes sont dans `LEVELS`, les outils dans `GEAR`. |
-| `room.js` | Le salon : places, outils, bombe choisie, remplacements. |
+| `sim.js` | Les règles et le robot. Les bombes (toutes à 12 numéros) sont dans `LEVELS`, les outils dans `GEAR`. |
+| `room.js` | Le salon : places, équipement réglé par l'hôte (`opts`), bombe choisie, remplacements. |
 | `net.js` | La liaison entre appareils. |
 | `dessins.js` | La bombe et les pandas, avec leurs humeurs. `icone.svg` et la vignette de l'accueil en viennent (`Bombe.svg`, `Bombe.card`). |
 | `visio.js` | Micro et caméra, d'appareil à appareil. |
