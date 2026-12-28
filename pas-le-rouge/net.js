@@ -1,7 +1,7 @@
 // Liaison entre appareils : pair à pair (WebRTC) avec PeerJS. Le serveur public de PeerJS sert seulement à se trouver.
 // Pour passer à une base de données, il suffit de refaire Net.host et Net.join avec les mêmes fonctions.
 (function (root) {
-  const PRE = 'game-arena-fil-rouge-', PING = 4000, DEAD = 15000, opts = () => ({ debug: 0, ...root.PEER_OPTS });
+  const PRE = 'game-arena-pas-le-rouge-', PING = 4000, DEAD = 15000, opts = () => ({ debug: 0, ...root.PEER_OPTS });
 
   // on.up() salon ouvert · on.down() injoignable · on.taken() code déjà pris · on.msg(c, m) · on.gone(c)
   function host(code, on) {
