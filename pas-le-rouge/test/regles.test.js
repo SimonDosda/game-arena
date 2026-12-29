@@ -51,9 +51,9 @@ const make = (level, gear, ...racks) => { const s = S.create(1, level, gear); s.
 }
 { // caisse commune : fermée au départ, ouverte à la première paire, une seule fois, par n'importe qui
   const mk = b => { const s = make(3, ['pince', null], [0, 1, 1, 2, 8], [1, 1, 1, 2, 'r7', 9]); s.box = b.map(g => ({ g, v: 1, open: false, used: false })); return s };
-  let s = mk(['fusible', 'thermo']), f = s.fuse; A(S.act(s, 0, { t: 'gear', b: 0 })); A.equal(S.act(s, 0, { t: 'cut', r: 1, i: 0, v: 1 }), ''); A.deepEqual(s.ev.open, ['fusible', 'thermo']);
+  let s = mk(['fusible', 'radio']), f = s.fuse; A(S.act(s, 0, { t: 'gear', b: 0 })); A.equal(S.act(s, 0, { t: 'cut', r: 1, i: 0, v: 1 }), ''); A.deepEqual(s.ev.open, ['fusible', 'radio']);
   A.equal(s.turn, 1); A(S.act(s, 1, { t: 'gear' })); A.equal(S.act(s, 1, { t: 'gear', b: 0 }), ''); A.equal(s.fuse, f + 1); A(S.act(s, 1, { t: 'gear', b: 0 })); A.equal(s.turn, 1);
-  A.equal(S.act(s, 1, { t: 'gear', b: 1, r: 0, i: 3 }), ''); A.equal(S.view(s, 1).racks[0].w[3].th, 'haut'); A.equal(S.view(s, 1).racks[0].w[3].v, null); for (const b of [2, -1, 1.5, '0', {}]) A(S.act(s, 1, { t: 'gear', b }));
+  A.equal(S.act(s, 1, { t: 'gear', b: 1, v: 2 }), ''); for (const b of [2, -1, 1.5, '0', {}]) A(S.act(s, 1, { t: 'gear', b }));
   s = mk(['pile', 'gants']); s.box.forEach(b => b.open = true); A(S.act(s, 0, { t: 'gear', b: 0, p: 0 })); S.act(s, 0, { t: 'gear' }); A(S.act(s, 0, { t: 'gear', b: 1 })); A(s.used[0] && !s.box[1].used); A(S.act(s, 0, { t: 'gear', b: 0, p: 1 })); A.equal(S.act(s, 0, { t: 'gear', b: 0, p: 0 }), ''); A(!s.used[0]);
   const c = S.create(4, 0, ['pince', 'pince'], BOX); A.equal(new Set(c.box.map(b => b.v)).size, BOX.length); A(c.box.every(b => !b.open)); console.log('caisse à outils ok');
 }

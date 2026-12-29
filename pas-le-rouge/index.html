@@ -93,7 +93,6 @@ ul{list-style:none;margin:0;padding:0}
 .w.sel{background:var(--gold)!important}.w .lk{position:absolute;bottom:3px;z-index:1;width:21px;height:21px;border-radius:50%;background:var(--k);color:#fff;font-size:15px;line-height:21px;font-weight:600}.w .lk.a{right:-11px}.w .lk.z{left:-11px}
 .hit{animation:hit 1.4s var(--t) both}.bad{animation:bad 1.4s var(--t) both}
 @keyframes hit{0%{transform:scale(1)}12%{transform:scale(1.3) rotate(-6deg)}0%,60%{background:#b5ea95}60%{transform:scale(1.1)}100%{transform:none}}@keyframes bad{0%,20%{transform:translateX(-6px)}10%,30%{transform:translateX(6px)}40%{transform:none}0%,60%{background:#ff9c8c}100%{transform:none}}
-.w .th{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:#7fdcf5;border:2px solid var(--k);border-radius:7px;font-size:11px;line-height:1;padding:2px 4px;font-weight:600;white-space:nowrap}
 .notice p{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;margin:8px 0}.notice svg{width:28px;height:28px}
 @media(max-width:699px){.case{padding-inline:5px 3px;column-gap:0}.case b{font-size:18px}.case .ou{width:22px;height:22px}.case .ou svg{width:19px;height:19px}#panel .ot~.ot .lb,#panel .ot:has(~.ot) .lb{display:none}#panel .ot~.ot,#panel .ot:has(~.ot){flex:0 0 auto;padding-inline:12px}
 .gears.petits{grid-template-columns:1fr 1fr;gap:10px}#app .gears.petits small:not(.bref){display:none}#app .gears.petits small.bref{display:block;font-size:13px;line-height:1.15}.gears.petits button{grid-template-columns:26px 1fr;gap:0 7px;padding:6px 5px;min-height:50px}.gears.petits svg{width:26px;height:26px}.gears.petits b{font-size:14px;line-height:1.15}}
@@ -135,7 +134,7 @@ dialog{border:4px solid var(--k);border-radius:24px;background:#fff;color:var(--
 .mine .rack{--b:clamp(30px,min(var(--f)*.86,6.6dvh),78px)}.w{height:var(--h)}.mine .w{height:auto;min-height:54px;max-height:max(190px,30dvh);align-self:stretch}.jeu:not(.fini) .mate:not(.mine) .rack{flex:none}.mate:not(.mine) .rack:first-child{margin-top:0}
 .w::before{width:calc(var(--b)*.68);margin-left:calc(var(--b)*-.34)}
 .w b{min-width:var(--b);height:var(--b);border-radius:calc(var(--b)/2);font-size:calc(var(--b)*.56)}.w b.sm{font-size:max(11px,calc(var(--b)*.32))}.w b svg{width:calc(var(--b)*.62);height:calc(var(--b)*.62)}
-.w .seen,.w .th{font-size:clamp(11px,calc(var(--b)*.32),16px)}.w .seen{right:calc(50% - var(--b)*.72)}
+.w .seen{font-size:clamp(11px,calc(var(--b)*.32),16px)}.w .seen{right:calc(50% - var(--b)*.72)}
 .mate{--cam:clamp(58px,8.500dvh,130px)}.mine{--cam:clamp(84px,12dvh,170px)}
 /* La caméra se range à gauche des fils, pour ne pas manger la hauteur */
 .jeu .mate:has(.vis.cam){padding-left:calc(var(--cam) + 16px);min-height:calc(var(--cam) + 14px)}.jeu .mate h3 .vis.cam{position:absolute;left:8px;top:50%;translate:0 -50%;width:var(--cam);margin:0}
@@ -180,7 +179,7 @@ dialog{border:4px solid var(--k);border-radius:24px;background:#fff;color:var(--
 <script>
 {
 const S=Sim,R=Room,B=Bombe,$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const VERSION='5';
+const VERSION='5.1';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');   // les prénoms viennent du réseau
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('pas-le-rouge-'+k));v===null?localStorage.removeItem('pas-le-rouge-'+k):localStorage.setItem('pas-le-rouge-'+k,JSON.stringify(v))}catch{return null}};
 const tab=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem('pas-le-rouge-'+k);v===null?sessionStorage.removeItem('pas-le-rouge-'+k):sessionStorage.setItem('pas-le-rouge-'+k,v)}catch{return null}};
@@ -195,8 +194,7 @@ const IC={gants:'<path fill="#ffc22e" stroke="#2a1a3e" stroke-width="1.600" stro
  radio:'<path stroke="#2a1a3e" stroke-width="2" stroke-linecap="round" d="m7 8 9-6"/><rect x="2" y="8" width="20" height="13" rx="3" fill="#19a7a8" stroke="#2a1a3e" stroke-width="1.600"/><circle cx="8.500" cy="14.500" r="3.600" fill="#fff4d6"/><path stroke="#fff4d6" stroke-width="2" stroke-linecap="round" d="M15 12.500h4M15 16.500h4"/>',
  stetho:'<path fill="none" stroke="#2a1a3e" stroke-width="2" stroke-linecap="round" d="M5 2v6a4.500 4.500 0 0 0 9 0V2M9.500 12.500V16a5 5 0 0 0 10 0v-2"/><circle cx="19.500" cy="11.500" r="3" fill="#e8352b" stroke="#2a1a3e" stroke-width="1.600"/>',
  lampe:'<path fill="#ffd873" d="M12 9 23 2v20l-11-7z"/><path fill="#19a7a8" stroke="#2a1a3e" stroke-width="1.600" stroke-linejoin="round" d="M1 9.500h8L13 7v10l-4-2.500H1z"/>'};
-Object.assign(IC,{thermo:'<path fill="#fff" stroke="#2a1a3e" stroke-width="1.800" d="M9 4a3 3 0 0 1 6 0v9a5.200 5.200 0 1 1-6 0z"/><circle cx="12" cy="17.300" r="3" fill="#e8352b"/><path stroke="#e8352b" stroke-width="2.400" stroke-linecap="round" d="M12 16V8"/><path stroke="#2a1a3e" stroke-width="1.800" stroke-linecap="round" d="M18 5h3M18 9h3"/>',
- fusible:'<path fill="#fff6c9" stroke="#2a1a3e" stroke-width="1.800" d="M7 6h10v12H7z"/><path fill="none" stroke="#e8352b" stroke-width="2.200" stroke-linecap="round" d="M12 7c-3 3 3 6 0 10"/><path fill="#ffc22e" stroke="#2a1a3e" stroke-width="1.800" stroke-linejoin="round" d="M6 1.500h12V7H6zM6 17h12v5.500H6z"/>',
+Object.assign(IC,{fusible:'<path fill="#fff6c9" stroke="#2a1a3e" stroke-width="1.800" d="M7 6h10v12H7z"/><path fill="none" stroke="#e8352b" stroke-width="2.200" stroke-linecap="round" d="M12 7c-3 3 3 6 0 10"/><path fill="#ffc22e" stroke="#2a1a3e" stroke-width="1.800" stroke-linejoin="round" d="M6 1.500h12V7H6zM6 17h12v5.500H6z"/>',
  pile:'<path fill="#2a1a3e" d="M9.500 1h5v3h-5z"/><rect x="6" y="3.500" width="12" height="19" rx="2.500" fill="#4fae3a" stroke="#2a1a3e" stroke-width="1.800"/><path fill="#ffe066" stroke="#2a1a3e" stroke-width="1.200" stroke-linejoin="round" d="m13 7-4.500 7H12l-1 5 4.500-7H12z"/>'});
 const LOCK='<rect x="4" y="10" width="16" height="12" rx="3" fill="#ffc22e" stroke="#2a1a3e" stroke-width="2.400"/><path fill="none" stroke="#2a1a3e" stroke-width="2.800" d="M8 10V7a4 4 0 0 1 8 0v3"/>';
 // Un fusible, c'est une vie : intact, ou grillé
@@ -314,7 +312,6 @@ function evText(e,bulle){
  if(e.g==='radio')return`Radio, qui a des ${b(e.v)} ? `+e.n.map((n,i)=>`${esc(i===V.g.you?'toi':names(i))} ${n}`).join(', ')+'.';
  if(e.g==='stetho')return`Stéthoscope ${to} : les deux fils sont ${b(e.same?'identiques':'différents')}.`;
  if(e.g==='lampe')return`Lampe : ${e.p===V.g.you?'<b>tu</b> '+(e.n?'as':'n’as'):b(names(e.p))+(e.n?' a':' n’a')} ${b(e.n?e.n+' fil'+(e.n>1?'s':'')+' rouge'+(e.n>1?'s':''):'aucun fil rouge')}.`;
- if(e.g==='thermo')return`Thermomètre ${to} : ce fil est rangé entre ${b(e.th==='bas'?'1 et '+V.g.left.length/2:V.g.left.length/2+1+' et '+V.g.left.length)}.`;
  if(e.g==='fusible')return`${who} ${as} posé un fusible de secours. <span class="yes">Une vie de plus !</span>`;
  if(e.g==='pile')return`Pile neuve : ${e.p===V.g.you?'<b>tu</b> peux':b(names(e.p))+' peut'} réutiliser son outil.`.replace('</b> peux réutiliser son','</b> peux réutiliser ton');
  return`${who} ${as} sorti l’outil ${b(g)}.`}
@@ -324,10 +321,10 @@ function wire(g,r,i,can){
  const pair=(mode==='stetho'||g.armed==='pince')&&sel&&sel.r===r?S.nextLive(k,sel.i):-1,on=sel&&sel.r===r&&(sel.i===i||pair===i);
  const face=w.k==='r'||t==='r'?I(SPARK):w.k==='g'||t==='g'?I(PLUS):w.v??t??'?',plate=!w.k&&t!=null;
  const lk=k.links.map(l=>w.cut?'':l.a===i?`<span class="lk a">${l.same?'=':'≠'}</span>`:l.b===i&&l.b!==l.a+1?`<span class="lk z">${l.same?'=':'≠'}</span>`:'').join('');
- return`<button class="w ${c}${w.cut?' cut':''}${on?' sel':''}${fl}" ${fl?`style="--t:-${Math.round(el)}ms"`:''} data-do="wire" data-r="${r}" data-i="${i}" ${can&&!w.cut?'':'disabled'} aria-label="Fil ${i+1} : ${wName(w,t)}${w.cut?', coupé':''}${me&&t!=null&&!w.cut?', montré à tous':''}"><b class="${plate?'tag':''}${String(face).length>3&&plate&&typeof t==='string'&&t.length>1?' sm':''}">${face}</b>${me&&t!=null&&!w.cut?`<span class="seen">${t==='pair'||t==='impair'?t:'vu'}</span>`:''}${!me&&w.th&&!w.cut&&t==null?`<span class="th">${w.th==='bas'?'1-'+g.left.length/2:g.left.length/2+1+'-'+g.left.length}</span>`:''}${lk}</button>`}
+ return`<button class="w ${c}${w.cut?' cut':''}${on?' sel':''}${fl}" ${fl?`style="--t:-${Math.round(el)}ms"`:''} data-do="wire" data-r="${r}" data-i="${i}" ${can&&!w.cut?'':'disabled'} aria-label="Fil ${i+1} : ${wName(w,t)}${w.cut?', coupé':''}${me&&t!=null&&!w.cut?', montré à tous':''}"><b class="${plate?'tag':''}${String(face).length>3&&plate&&typeof t==='string'&&t.length>1?' sm':''}">${face}</b>${me&&t!=null&&!w.cut?`<span class="seen">${t==='pair'||t==='impair'?t:'vu'}</span>`:''}${lk}</button>`}
 function canPick(g,p){ // quels râteliers répondent au doigt en ce moment
  const me=p===g.you;if(g.phase==='hint')return me&&!g.hinted[p];if(g.phase!=='play'||g.turn!==g.you)return false;
- if(mode==='etiquette')return me;if(mode==='stetho')return true;if(mode==='thermo')return!me;if(mode)return false;return!me}
+ if(mode==='etiquette')return me;if(mode==='stetho')return true;if(mode)return false;return!me}
 // Bouton d'outil : l'icône seule sur téléphone, avec son nom ailleurs
 const tb=(k,i)=>btn('gear',I(IC[k])+`<span class="lb">${S.GEAR[k].name}<i>${colle(S.GEAR[k].bref)}</i></span>`,'ot',`${i==null?'':`data-v="${i}" `}aria-label="${S.GEAR[k].name}" title="${S.GEAR[k].does}"`);
 const usable=(g,b)=>g.phase==='play'&&g.turn===g.you&&b.open&&!b.used&&!(g.armed&&(b.g==='gants'||b.g==='pince'))&&!(b.g==='pile'&&!g.gear.some((k,p)=>k&&g.used[p]));
@@ -346,10 +343,9 @@ function panel(g){
  if(mode==='lampe')return quoi('lampe','quel joueur ?')+`<div class="row">${V.seats.map((s,i)=>i===g.you?'':btn('lampe',esc(s.name),'go',`data-v="${i}"`)).join('')}${no}</div>`;
  if(mode==='etiquette')return quoi('etiquette',sel?'ce fil ?':'touche un de tes fils')+(sel?`<div class="row">${btn('gearwire','Montrer ce '+g.racks[sel.r].w[sel.i].v,'go')}${no}</div>`:`<div class="row">${no}</div>`);
  if(mode==='stetho')return quoi('stetho',sel?'ces deux fils ?':'touche un fil, il est comparé à celui de droite')+(sel?`<div class="row">${btn('gearwire','Écouter','go')}${no}</div>`:`<div class="row">${no}</div>`);
- if(mode==='thermo')return quoi('thermo',sel?'ce fil ?':'touche un fil chez un coéquipier')+(sel?`<div class="row">${btn('gearwire','Mesurer','go')}${no}</div>`:`<div class="row">${no}</div>`);
  if(mode==='pile')return quoi('pile','pour qui ?')+`<div class="row">${V.seats.map((s,i)=>g.gear[i]&&g.used[i]?btn('lampe',i===g.you?'Moi':esc(s.name),'go',`data-v="${i}"`):'').join('')}${no}</div>`;
  if(mode)return quoi(mode)+`<div class="row">${btn('gearnow','Utiliser maintenant','go')}${no}</div>`;
- if(sel){const k=g.racks[sel.r],j=g.armed==='pince'?S.nextLive(k,sel.i):-1,ws=[k.w[sel.i],j>=0?k.w[j]:null].filter(Boolean),ts=ws.map(w=>w.tag),fit=v=>ws.some(({tag:t,th})=>(t==null||t===v||t===(v%2?'impair':'pair'))&&(!th||th===(v<=g.left.length/2?'bas':'haut'))),gr=L().green&&ts.some(t=>t==null||t==='g')&&greens(g)>0,n=nums(g,fit);
+ if(sel){const k=g.racks[sel.r],j=g.armed==='pince'?S.nextLive(k,sel.i):-1,ws=[k.w[sel.i],j>=0?k.w[j]:null].filter(Boolean),ts=ws.map(w=>w.tag),fit=v=>ws.some(({tag:t})=>t==null||t===v||t===(v%2?'impair':'pair')),gr=L().green&&ts.some(t=>t==null||t==='g')&&greens(g)>0,n=nums(g,fit);
   return`<p>${j>=0?'L’un de ces deux fils':'Ce fil'} de ${esc(names(k.p))}, c’est un…</p><div class="row">${n.map(v=>btn('cut',v,'num',`data-v="${v}"`)).join('')}${gr?btn('green','Vert','num gr'):''}${no}</div>${n.length?'':'<small>Tu n’as pas ce numéro : choisis un autre fil.</small>'}`}
  return`<p>À toi ! Touche un fil chez un coéquipier.</p>${g.armed?`<small><b>${G[g.armed].name} en main.</b> ${G[g.armed].does}</small>`:''}<div class="row">${g.solo.map(v=>btn('solo',`Couper tes ${g.left[v-1]} derniers ${v}`,'go',`data-v="${v}"`)).join('')}${mienne?tb(my):''}${g.box.map((b,i)=>usable(g,b)?tb(b.g,i):'').join('')}</div>`}
 const colle=t=>t.replace(/ (?=[?!:;»])/g,'\u00a0');   // pas de « ? » seul à la ligne
@@ -416,7 +412,7 @@ const closeBtn=btn('close','Fermer','go');
 /* ---------- Actions ---------- */
 const DO={
  create(){err='';saveName();openRoom(R.create(newCode(),token,store('nom')||''),false)},
- resume(){const o=store('salon');if(o?.room?.v===2){o.room.seats.forEach((s,i)=>{if(i&&!s.bot)s.on=false});o.room.seats[0].id=token;openRoom(o.room,true)}},
+ resume(){const o=store('salon');if(o?.room?.v===2){o.room.seats.forEach((s,i)=>{if(i&&!s.bot)s.on=false});o.room.seats[0].id=token;openRoom(R.clear(o.room),true)}},
  join(){saveName();const c=$('code').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){err='Le code fait quatre lettres.';render();return}joinRoom(c)},
  take(d){link?.send({t:'take',token,seat:+d.v,vis:Visio.on})},
  rules(){dialog(RULES+`<div class="row">${closeBtn}</div>`)},close(){$('dlg').close()},
@@ -428,7 +424,7 @@ const DO={
  async share(){const url=location.href.split('#')[0]+'#'+V.code;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({title:'Pas le rouge !',text:'Viens m’aider à désamorcer une bombe morte de trouille !',url});else{await navigator.clipboard.writeText(url);toast('Lien copié')}}catch(e){if(e.name!=='AbortError')toast('Donne le code '+V.code)}},
  av(d){Visio.toggle(d.v)},
  pick(d){if(host()){R.gear(room,0,d.v);push()}else link?.send({t:'gear',g:d.v})},
- wire(d){const r=+d.r,i=+d.i,g=V.g;if(sel&&sel.r===r&&sel.i===i)sel=null;else if((mode==='stetho'||g.armed==='pince'&&!mode)&&S.nextLive(g.racks[r],i)<0){toast('Prends un fil qui a un voisin à droite.');sel=null}else if(mode==='thermo'&&(g.racks[r].w[i].tag!=null||g.racks[r].w[i].th)){toast('On en sait déjà assez sur ce fil.');sel=null}else sel={r,i};render()},
+ wire(d){const r=+d.r,i=+d.i,g=V.g;if(sel&&sel.r===r&&sel.i===i)sel=null;else if((mode==='stetho'||g.armed==='pince'&&!mode)&&S.nextLive(g.racks[r],i)<0){toast('Prends un fil qui a un voisin à droite.');sel=null}else sel={r,i};render()},
  cancel(){sel=mode=null;render()},
  hint(){send({t:'hint',...sel})},cut(d){send({t:'cut',...sel,v:+d.v})},green(){send({t:'green',...sel})},solo(d){send({t:'solo',v:+d.v})},
  gear(d){sel=null;via=d.v==null?null:+d.v;mode=via==null?V.g.gear[V.g.you]:V.g.box[via].g;render()},

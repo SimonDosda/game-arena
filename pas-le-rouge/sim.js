@@ -29,7 +29,6 @@
     radio: { perso: true, name: 'Radio', bref: 'qui a ce numéro ?', does: 'Choisis un numéro : chacun dit combien il en a encore.' },
     stetho: { perso: true, name: 'Stéthoscope', bref: 'pareils ou pas ?', does: 'Dit à tous si deux fils voisins sont pareils ou différents.' },
     lampe: { perso: true, name: 'Lampe', bref: 'combien de rouges ?', does: 'Dit à tous combien de fils rouges a un joueur.' },
-    thermo: { perso: true, name: 'Thermomètre', bref: '1 à 6, ou 7 à 12 ?', does: 'Dit à tous si un fil caché est entre 1 et 6, ou entre 7 et 12. Il peut quand même être rouge.' },
     fusible: { name: 'Fusible de secours', bref: 'une vie de plus', does: 'Ajoute un fusible, donc une vie de plus pour l’équipe.' },
     pile: { name: 'Pile neuve', bref: 'recharge un outil', does: 'Recharge l’outil personnel d’un joueur : il peut resservir une fois.' }
   };
@@ -157,9 +156,6 @@
       else if (g === 'pile') {
         if (!Number.isInteger(a.p) || !s.gear[a.p] || !s.used[a.p]) return 'Choisis un joueur dont l’outil a déjà servi.';
         s.used[a.p] = false; e.p = a.p;
-      } else if (g === 'thermo') {
-        if (!w || rack.p === p || w.cut || w.th || w.tag != null) return 'Choisis un fil encore inconnu chez un coéquipier.';
-        w.th = w.v <= L.n / 2 ? 'bas' : 'haut'; Object.assign(e, { r: a.r, i: a.i, th: w.th, at: [[a.r, a.i]] });
       }
       else if (g === 'etiquette') {
         if (!w || rack.p !== p || w.cut || w.k !== 'b') return 'Choisis un de tes fils numérotés.';
@@ -187,7 +183,7 @@
     return {
       you: p, level: s.level, n: s.n, phase: s.phase, turn: s.turn, fuse: s.fuse, moves: s.moves, reds: s.reds, gear: s.gear, used: s.used, box: s.box, armed: s.armed, hinted: s.hinted, know: s.know, redCount: s.redCount, ev: s.ev, log: s.log.slice(-25), why: s.why,
       left: range(1, L.n).map(v => left(s, v)), solo: s.phase === 'play' ? soloOf(s, p) : [],
-      racks: s.racks.map(r => ({ p: r.p, links: r.links, w: r.w.map(w => r.p === p || over || w.cut ? { k: w.k, v: w.k === 'b' ? w.v : null, cut: w.cut, tag: w.tag, th: w.th } : { k: null, v: null, cut: false, tag: w.tag, th: w.th }) }))
+      racks: s.racks.map(r => ({ p: r.p, links: r.links, w: r.w.map(w => r.p === p || over || w.cut ? { k: w.k, v: w.k === 'b' ? w.v : null, cut: w.cut, tag: w.tag } : { k: null, v: null, cut: false, tag: w.tag }) }))
     };
   }
 
@@ -205,7 +201,7 @@
     }
     const wR = reds > 0 ? reds / v.reds.length : 0, wG = greens > 0 ? greens / L.n : 0;
     const ways = (c, u) => c.k === 'b' ? C(c.pool, u) : u === 0 ? 1 : u === 1 ? (c.k === 'r' ? wR : wG) : 0;
-    const fits = (w, c) => { if (w.th && (c.v <= L.n / 2 ? 'bas' : 'haut') !== w.th) return false; const q = known(w); if (q) return q.k === c.k && (q.v == null || q.v === c.v); if (w.tag === 'r' || w.tag === 'g') return c.k === w.tag; if (w.tag === 'pair' || w.tag === 'impair') return c.k === 'b' && (c.v % 2 ? 'impair' : 'pair') === w.tag; return true };
+    const fits = (w, c) => { const q = known(w); if (q) return q.k === c.k && (q.v == null || q.v === c.v); if (w.tag === 'r' || w.tag === 'g') return c.k === w.tag; if (w.tag === 'pair' || w.tag === 'impair') return c.k === 'b' && (c.v % 2 ? 'impair' : 'pair') === w.tag; return true };
     const fixed = w => !!known(w) || w.tag === 'r' || w.tag === 'g';
     return v.racks.map(r => {
       if (r.p === v.you) return null;
@@ -254,10 +250,6 @@
     }
     if (m.P < .6 && !v.armed) {
       if (has('radio') && m.a.v && !v.know.some(k => k[m.a.v]?.exact)) return { ...has('radio'), v: m.a.v };
-      if (has('thermo')) { // le fil dont on sait le moins de quelle moitié il est
-        let t = null; O.forEach((o, r) => o && o.forEach((q, i) => { const w = v.racks[r].w[i]; if (w.cut || w.th || w.tag != null) return; let low = 0; for (const x in q.b) if (+x <= v.left.length / 2) low += q.b[x]; const d = Math.abs(low - .5); if (!t || d < t.d) t = { d, r, i } }));
-        if (t && t.d < .35) return { ...has('thermo'), r: t.r, i: t.i };
-      }
       if (has('pince') && best(true)) return has('pince'); if (has('gants')) return has('gants');
     }
     return m.a;

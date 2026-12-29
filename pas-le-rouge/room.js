@@ -7,7 +7,7 @@
   const freeGear = r => GEAR.find(g => !r.seats.some(s => s.gear === g));
   const uniq = (r, n) => { n = clean(n) || 'Joueur'; let k = 2, m = n; while (r.seats.some(s => s.name === m)) m = n.slice(0, 11) + ' ' + k++; return m };
 
-  const create = (code, token, name) => { const r = { v: 2, code, opts: { perso: 'pince', box: ['etiquette', 'radio', 'stetho', 'thermo', 'fusible'] }, phase: 'lobby', level: 0, seats: [], done: [], s: null }; hello(r, token, name); return r };
+  const create = (code, token, name) => { const r = { v: 2, code, opts: { perso: 'pince', box: ['etiquette', 'radio', 'stetho', 'fusible'] }, phase: 'lobby', level: 0, seats: [], done: [], s: null }; hello(r, token, name); return r };
   // Renvoie la place, ou -1 si le salon est plein ou la partie commencée
   function hello(r, token, name) {
     if (typeof token !== 'string' || token.length < 8 || token.length > 64) return -1;
@@ -31,6 +31,13 @@
     if (k === 'perso' && PERSO.includes(v)) o.perso = v;
     if (k === 'box') o.box = v === 'tout' ? ALL.slice() : v === 'rien' ? [] : ALL.filter(g => o.box.includes(g) !== (g === v));
   }
+  // Un salon enregistré peut dater d'une version où il y avait d'autres outils : on les retire
+  function clear(r) {
+    const ok = g => !g || !!S.GEAR[g], s = r.s; r.opts.box = r.opts.box.filter(ok);
+    r.seats.forEach(p => { if (!ok(p.gear)) { p.gear = null; p.gear = freeGear(r) } });
+    if (s) { s.box = s.box.filter(b => ok(b.g)); s.gear.forEach((g, i) => { if (!ok(g)) { s.gear[i] = null; s.used[i] = true } }); const old = e => e && (!ok(e.g) || e.open?.some(g => !ok(g))); s.log = s.log.filter(e => !old(e)); if (old(s.ev)) s.ev = s.log[s.log.length - 1] || null }
+    return r;
+  }
   const toolOf = (r, s) => r.opts.perso === 'choix' ? s.gear : r.opts.perso === 'pince' ? 'pince' : null;
   function addBot(r) { if (r.phase === 'lobby' && r.seats.length < S.MAXP) r.seats.push({ id: null, name: uniq(r, BOTS.find(b => !r.seats.some(s => s.name === b))), bot: true, sub: false, on: true, gear: freeGear(r), look: freeLook(r) }) }
   const kick = (r, i) => { if (r.phase === 'lobby' && i > 0) r.seats.splice(i, 1) };
@@ -42,5 +49,5 @@
   function botUp(r) { const s = r.s; if (r.phase !== 'play') return -1; const is = i => r.seats[i].bot || r.seats[i].sub; return s.phase === 'hint' ? s.hinted.findIndex((h, i) => !h && is(i)) : s.phase === 'play' && is(s.turn) ? s.turn : -1 }
   const view = (r, i) => ({ code: r.code, phase: r.phase, you: i, level: r.level, done: r.done, opts: r.opts, seats: r.seats.map(s => ({ name: s.name, bot: s.bot, sub: s.sub, on: s.on, gear: s.gear, tool: toolOf(r, s), look: s.look })), g: r.s ? S.view(r.s, i) : null });
 
-  root.Room = { create, hello, take, openSeats, gone, bye, gear, opt, addBot, kick, sub, start, lobby, act, botUp, view, clean };
+  root.Room = { create, hello, take, openSeats, gone, bye, gear, opt, addBot, kick, sub, start, lobby, act, botUp, view, clean, clear };
 })(typeof window === 'undefined' ? globalThis : window);
