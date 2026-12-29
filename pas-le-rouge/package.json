@@ -1,6 +1,6 @@
 {
   "name": "pas-le-rouge",
-  "version": "4.3.0",
+  "version": "5.0.0",
   "private": true,
   "scripts": {
     "test": "node test/regles.test.js && node test/salon.test.js",

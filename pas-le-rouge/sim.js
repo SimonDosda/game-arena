@@ -4,19 +4,19 @@
   const COPIES = 4, MAXP = 5;
 
   // Une bombe : n = fils numérotés de 1 à n (4 de chaque), red = [fils rouges posés, emplacements possibles],
-  // green = fils verts, fuse = ratés permis, moves = tours de marge (voir movesFor),
+  // green = fils verts, moves = tours de marge (voir movesFor),
   // dark = pas d'indice au départ, blur = les étiquettes ne disent que pair ou impair.
   const LEVELS = [
-    { name: 'Le pétard mouillé', n: 12, red: [1, 1], fuse: 2, tip: 'Un seul fil rouge, et on sait où il est rangé.' },
-    { name: 'Le serpentin', n: 12, red: [1, 2], green: 1, fuse: 2, tip: 'Un fil rouge pour deux emplacements, et un fil vert qui rend un fusible.' },
-    { name: 'La chandelle romaine', n: 12, red: [2, 2], green: 1, fuse: 2, tip: 'Deux fils rouges, à des endroits connus.' },
-    { name: 'Le soleil tournant', n: 12, red: [2, 3], green: 2, fuse: 2, tip: 'Deux fils rouges pour trois emplacements.' },
-    { name: 'La nuit noire', n: 12, red: [2, 3], green: 1, fuse: 3, dark: true, tip: 'Personne ne donne d’indice au départ.' },
-    { name: 'La fontaine d’argent', n: 12, red: [3, 3], green: 2, fuse: 2, tip: 'Trois fils rouges, à des endroits connus.' },
-    { name: 'La mèche courte', n: 12, red: [2, 3], green: 1, fuse: 2, moves: 2, tip: 'Le nombre de tours est compté.' },
-    { name: 'L’encre qui bave', n: 12, red: [2, 3], green: 1, fuse: 3, blur: true, tip: 'Les étiquettes disent seulement « pair » ou « impair ».' },
-    { name: 'Le chrysanthème', n: 12, red: [3, 5], green: 2, fuse: 2, tip: 'Trois fils rouges pour cinq emplacements.' },
-    { name: 'Le bouquet final', n: 12, red: [4, 6], green: 3, fuse: 2, moves: 4, tip: 'Quatre fils rouges, six emplacements, et les tours sont comptés.' }
+    { name: 'Le pétard mouillé', n: 12, red: [1, 1], tip: 'Un seul fil rouge, et on sait où il est rangé.' },
+    { name: 'Le serpentin', n: 12, red: [1, 2], green: 1, tip: 'Un fil rouge pour deux emplacements, et un fil vert qui rend un fusible.' },
+    { name: 'La chandelle romaine', n: 12, red: [2, 2], green: 1, tip: 'Deux fils rouges, à des endroits connus.' },
+    { name: 'Le soleil tournant', n: 12, red: [2, 3], green: 2, tip: 'Deux fils rouges pour trois emplacements.' },
+    { name: 'La nuit noire', n: 12, red: [2, 3], green: 1, dark: true, tip: 'Personne ne donne d’indice au départ.' },
+    { name: 'La fontaine d’argent', n: 12, red: [3, 3], green: 2, tip: 'Trois fils rouges, à des endroits connus.' },
+    { name: 'La mèche courte', n: 12, red: [2, 3], green: 1, moves: 2, tip: 'Le nombre de tours est compté.' },
+    { name: 'L’encre qui bave', n: 12, red: [2, 3], green: 1, blur: true, tip: 'Les étiquettes disent seulement « pair » ou « impair ».' },
+    { name: 'Le chrysanthème', n: 12, red: [3, 5], green: 2, tip: 'Trois fils rouges pour cinq emplacements.' },
+    { name: 'Le bouquet final', n: 12, red: [4, 6], green: 3, moves: 4, tip: 'Quatre fils rouges, six emplacements, et les tours sont comptés.' }
   ];
 
   // Outils, à utiliser pendant son tour, sans le terminer. perso : peut être l'outil personnel d'un joueur.
@@ -24,13 +24,13 @@
   // bref : l'effet en quelques mots, sous le nom ; does : la phrase complète.
   const GEAR = {
     pince: { perso: true, name: 'Pince double', bref: '2 fils au lieu d’un', does: 'Vise deux fils voisins d’un coup : il suffit que l’un des deux ait le bon numéro.' },
-    gants: { perso: true, name: 'Gants isolants', bref: 'coupe sans risque', does: 'Protège ta prochaine coupe : si elle est ratée, ni fusible perdu, ni explosion.' },
+    gants: { perso: true, name: 'Gants isolants', bref: 'coupe sans risque', does: 'Protège ta prochaine coupe : si elle est ratée, ni fusible grillé, ni explosion.' },
     etiquette: { perso: true, name: 'Étiquette', bref: 'montre un de tes fils', does: 'Montre à tous le numéro d’un de tes fils.' },
     radio: { perso: true, name: 'Radio', bref: 'qui a ce numéro ?', does: 'Choisis un numéro : chacun dit combien il en a encore.' },
     stetho: { perso: true, name: 'Stéthoscope', bref: 'pareils ou pas ?', does: 'Dit à tous si deux fils voisins sont pareils ou différents.' },
     lampe: { perso: true, name: 'Lampe', bref: 'combien de rouges ?', does: 'Dit à tous combien de fils rouges a un joueur.' },
     thermo: { perso: true, name: 'Thermomètre', bref: '1 à 6, ou 7 à 12 ?', does: 'Dit à tous si un fil caché est entre 1 et 6, ou entre 7 et 12. Il peut quand même être rouge.' },
-    fusible: { name: 'Fusible de secours', bref: 'un raté de plus permis', does: 'Un fusible de plus : l’équipe a le droit de rater une fois de plus.' },
+    fusible: { name: 'Fusible de secours', bref: 'une vie de plus', does: 'Ajoute un fusible, donc une vie de plus pour l’équipe.' },
     pile: { name: 'Pile neuve', bref: 'recharge un outil', does: 'Recharge l’outil personnel d’un joueur : il peut resservir une fois.' }
   };
 
@@ -48,7 +48,7 @@
   function create(seed, level, gear, box = []) {
     const L = LEVELS[level], n = gear.length;
     if (!L || n < 2 || n > MAXP) throw Error('partie impossible');
-    const s = { v: 1, rng: seed | 0, level, n, racks: [], phase: L.dark ? 'play' : 'hint', turn: 0, fuse: fuseFor(level, n), moves: null, reds: [], gear: gear.slice(), used: gear.map(g => !g), box: [], armed: null, hinted: gear.map(() => false), know: gear.map(() => ({})), redCount: gear.map(() => null), ev: null, log: [], tick: 0, why: null };
+    const s = { v: 1, rng: seed | 0, level, n, racks: [], phase: L.dark ? 'play' : 'hint', turn: 0, fuse: n, moves: null, reds: [], gear: gear.slice(), used: gear.map(g => !g), box: [], armed: null, hinted: gear.map(() => false), know: gear.map(() => ({})), redCount: gear.map(() => null), ev: null, log: [], tick: 0, why: null };
     const pool = [];
     for (const v of range(1, L.n)) for (let c = 0; c < COPIES; c++) pool.push({ k: 'b', v });
     if (L.red) { s.reds = shuffle(s, range(1, L.n - 1)).slice(0, L.red[1]); s.reds.slice(0, L.red[0]).forEach(v => pool.push({ k: 'r', v })); s.reds.sort((a, b) => a - b) }
@@ -65,9 +65,8 @@
     settle(s);
     return s;
   }
-  // Il faut au plus deux coupes réussies par numéro : la marge couvre les ratés. À 4 ou 5, chacun en sait moins, donc un ou deux fusibles de plus.
+  // Il faut au plus deux coupes réussies par numéro : la marge couvre les ratés. fuse : les fusibles restants, qui sont les vies de l'équipe. Un par joueur au départ, perdu à zéro.
   const movesFor = (level, n) => LEVELS[level].n * 2 + LEVELS[level].moves + (n < 4 ? 0 : 2);
-  const fuseFor = (level, n) => LEVELS[level].fuse + Math.max(0, n - 3);
 
   const mine = (s, p) => s.racks.flatMap((r, ri) => r.p === p ? r.w.map((w, i) => ({ w, r: ri, i })) : []);
   const live = (s, p) => mine(s, p).filter(o => !o.w.cut);
@@ -101,7 +100,7 @@
     if (w.k === 'g') w.cut = true; // le fil vert est gâché
     w.tag = tagOf(s, w);
     if (safe) return;
-    if (s.fuse <= 0) lose(s, 'fuse'); else s.fuse--;
+    if (--s.fuse <= 0) { s.fuse = 0; lose(s, 'fuse') }
   }
 
   // Renvoie '' si l'action est faite, sinon la raison du refus. Tout vient du réseau : tout est vérifié.
@@ -264,5 +263,5 @@
     return m.a;
   }
 
-  root.Sim = { COPIES, MAXP, LEVELS, GEAR, create, act, view, bot, odds, left, movesFor, fuseFor, nextLive };
+  root.Sim = { COPIES, MAXP, LEVELS, GEAR, create, act, view, bot, odds, left, movesFor, nextLive };
 })(typeof window === 'undefined' ? globalThis : window);

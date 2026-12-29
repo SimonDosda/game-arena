@@ -8,7 +8,7 @@
   const drop = (x, y, s = 1) => `<path class="goutte" transform="translate(${x} ${y}) scale(${s})" fill="#7fdcf5" stroke="${K}" stroke-width="5" stroke-linejoin="round" d="M0-20c9 13 13 18 13 25a13 13 0 0 1-26 0c0-7 4-12 13-25z"/>`;
   const star = (x, y, R, r, k, c) => `<path fill="${c}" stroke="${K}" stroke-width="6" stroke-linejoin="round" d="M${Array.from({ length: k * 2 }, (_, i) => { const a = i * Math.PI / k - Math.PI / 2, q = i % 2 ? r : R; return (x + q * Math.cos(a)).toFixed(1) + ' ' + (y + q * Math.sin(a)).toFixed(1) }).join('L')}z"/>`;
   const teeth = `<path fill="#fff" stroke="${K}" stroke-width="7" stroke-linejoin="round" d="M112 206c24-9 56-9 80 0 5 13 3 23-4 30-24 8-48 8-72 0-7-7-9-17-4-30z"/><path fill="none" stroke="${K}" stroke-width="4.500" d="M132 202v38M152 200v42M172 202v38M110 221h84"/>`;
-  const cheeks = `<g fill="#ff8a7a" opacity=".75"><circle cx="70" cy="196" r="12"/><circle cx="234" cy="196" r="12"/></g>`;
+  const cheeks = `<g fill="#ff8fb8" opacity=".85"><circle cx="70" cy="196" r="12"/><circle cx="234" cy="196" r="12"/></g>`;
   const FACE = {
     calme: brow('M86 116c8-9 20-13 32-11M186 105c12-2 24 2 32 11') + eye(116, 156, 5, 4) + eye(188, 156, 5, 4) + cheeks + `<path fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round" d="M126 210c16 14 36 14 52 0"/>`,
     peur: brow('M84 118c8-9 20-13 32-12M190 106c12 0 24 5 31 14') + eye(116, 154, 12, 8) + eye(188, 154, 12, 8) + teeth + drop(60, 124, 1.1),
@@ -20,9 +20,12 @@
     const id = 'bombe' + ++n, S = m === 'suie';
     const fuse = S ? cord('M152 26C152 8 160 2 158-10', '#8b7f9c', 9) + `<g class="fumee" fill="#fff" stroke="${K}" stroke-width="6"><circle cx="164" cy="-30" r="13"/><circle cx="184" cy="-52" r="18"/></g>`
       : cord('M152 26C152-26 202-40 236-14', '#fff0c9', 11) + `<g class="etincelle">${star(246, -14, m === 'panique' ? 46 : 36, 17, 8, m === 'ouf' ? '#fff' : '#ffe066')}</g>`;
-    const c = S ? ['#5a4b70', '#43355a', '#43355a'] : ['#fff4d6', '#e8352b', '#19a7a8'];
-    return `<g class="corps">${fuse}<path fill="${S ? '#8b7f9c' : '#ffc22e'}" stroke="${K}" stroke-width="8" stroke-linejoin="round" d="${S ? 'M108 28l18-8 14 9 16-10 18 9 22-6v36h-88z' : 'M110 20h84v36h-84z'}"/>
-<clipPath id="${id}"><circle cx="152" cy="166" r="116"/></clipPath><g clip-path="url(#${id})"><path fill="${c[0]}" d="M32 48h240v240H32z"/><path fill="${c[1]}" d="M32 48h240v52c-66 24-174 24-240 0z"/><path fill="${c[2]}" d="M32 298h240v-66c-66 24-174 24-240 0z" ${m === 'panique' || m === 'ouf' ? 'transform="translate(0 22)"' : ''}/><path fill="${K}" opacity=".14" d="M232 48c40 80 20 190-80 240h140V48z"/><path stroke="#fff" stroke-width="13" stroke-linecap="round" fill="none" opacity="${S ? .2 : .7}" d="M64 122c8-22 20-36 36-46"/></g><circle cx="152" cy="166" r="116" fill="none" stroke="${K}" stroke-width="9"/>${FACE[m] || FACE.calme}</g>`;
+    // Une seule couleur, la mèche et les yeux font le reste : violette, rose de panique, noire de suie. [corps, ombre, reflet]
+    const c = S ? ['#5a4b70', '#43355a', '#7b6b91'] : m === 'panique' ? ['#f27aa8', '#d4508a', '#ffc0d8'] : ['#9a83f2', '#7459d6', '#c9bbff'];
+    const foot = x => `<ellipse cx="${x}" cy="279" rx="31" ry="15" fill="${S ? '#8b7f9c' : '#ffc22e'}" stroke="${K}" stroke-width="8"/>`;
+    return `<g class="corps">${fuse}${foot(106)}${foot(198)}<circle cx="152" cy="166" r="116" fill="${c[0]}"/>
+<clipPath id="${id}"><circle cx="152" cy="166" r="116"/></clipPath><g clip-path="url(#${id})"><path fill="${c[1]}" d="M226 40c36 84 4 196-134 206l-20 60h230V40z"/><path fill="none" stroke="${c[2]}" stroke-width="9" stroke-linecap="round" opacity=".55" d="M176 266c36-8 62-30 76-62"/><path fill="none" stroke="${c[2]}" stroke-width="17" stroke-linecap="round" d="M60 126c7-20 18-34 33-45"/><circle cx="52" cy="152" r="8" fill="${c[2]}"/></g><circle cx="152" cy="166" r="116" fill="none" stroke="${K}" stroke-width="9"/>
+<path fill="${S ? '#8b7f9c' : '#ffc22e'}" stroke="${K}" stroke-width="8" stroke-linejoin="round" d="${S ? 'M108 30l18-8 14 9 16-10 18 9 22-6v36c-26 8-62 8-88 0z' : 'M108 24c26-7 62-7 88 0v36c-26 8-62 8-88 0z'}"/>${S ? '' : '<path fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75" d="M122 34v12"/>'}${FACE[m] || FACE.calme}</g>`;
   }
   const plier = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><g class="pince">${cord('M-5-8C-20-30-22-55-16-84', '#ffc22e', 13)}${cord('M5-8C20-30 22-55 16-84', '#ffc22e', 13)}<g fill="#c9d4ee" stroke="${K}" stroke-width="6" stroke-linejoin="round"><path d="M-12-12C-30 6-28 30-10 46-10 30-6 18 6 6L10-10z"/><path d="M12-12C30 6 28 30 10 46 10 30 6 18-6 6L-10-10z"/><circle cy="-4" r="8" fill="#ffc22e"/></g></g></g>`;
   const svg = (m, label) => `<svg class="bombe ${m}" viewBox="-6 -76 316 368" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${body(m)}</svg>`;

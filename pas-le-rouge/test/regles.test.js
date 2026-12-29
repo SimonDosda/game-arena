@@ -37,7 +37,9 @@ const make = (level, gear, ...racks) => { const s = S.create(1, level, gear); s.
   s.turn = 0; A(S.act(s, 0, { t: 'cut', r: 1, i: 2, v: 2 }));
   s = mk(); S.act(s, 0, { t: 'green', r: 1, i: 3 }); A.equal(s.fuse, f + 1); A(s.racks[1].w[3].cut);
   s = mk(); S.act(s, 0, { t: 'cut', r: 1, i: 3, v: 5 }); A.equal(s.fuse, f - 1); A(s.racks[1].w[3].cut);
-  s = mk(); s.fuse = 0; S.act(s, 0, { t: 'cut', r: 1, i: 1, v: 1 }); A.equal(s.why, 'fuse');
+  s = mk(); s.fuse = 2; S.act(s, 0, { t: 'cut', r: 1, i: 1, v: 1 }); A.equal(s.phase, 'play'); A.equal(s.fuse, 1);
+  s = mk(); s.fuse = 1; S.act(s, 0, { t: 'cut', r: 1, i: 1, v: 1 }); A.equal(s.why, 'fuse'); A.equal(s.fuse, 0);
+  for (const n of [2, 3, 4, 5]) S.LEVELS.forEach((_, l) => A.equal(S.create(1, l, Array(n).fill('pince'), []).fuse, n)); // une vie par joueur
   s = mk('pince'); S.act(s, 0, { t: 'gear' }); S.act(s, 0, { t: 'cut', r: 1, i: 0, v: 2 }); A(s.racks[1].w[1].cut && !s.racks[1].w[0].cut);
   s = mk('pince'); S.act(s, 0, { t: 'gear' }); S.act(s, 0, { t: 'cut', r: 1, i: 1, v: 5 }); A.equal(s.phase, 'play'); A.equal(s.fuse, f - 1); A.equal(s.racks[1].w[1].tag, 2);
   s = mk('radio'); S.act(s, 0, { t: 'gear', v: 5 }); A.deepEqual(s.know.map(k => k[5].n), [1, 1, 2]); A.equal(s.turn, 0); S.act(s, 0, { t: 'cut', r: 2, i: 3, v: 5 }); A.deepEqual(s.know.map(k => k[5].n), [0, 1, 1]);
