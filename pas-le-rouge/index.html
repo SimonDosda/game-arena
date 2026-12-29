@@ -98,10 +98,10 @@ ul{list-style:none;margin:0;padding:0}
 .gears.petits{grid-template-columns:1fr 1fr;gap:10px}.gears.petits small{display:none}.gears.petits button{grid-template-columns:26px 1fr;gap:0 7px;padding:6px 5px;min-height:50px}.gears.petits svg{width:26px;height:26px}.gears.petits b{font-size:14px;line-height:1.15}}
 @media(max-width:359px){.case{padding-inline:3px 1px;border-width:2px}.case b{font-size:16px}.case .ou{width:18px;height:18px}.case .ou svg{width:16px;height:16px}.case .ou s svg{width:11px;height:11px}.case u{gap:2px}}
 h4{margin:14px 0 6px;font:400 17px/1.2 var(--big)}.seg button{flex:1 1 auto}.gears.petits button{padding:6px 10px}.col{display:grid;gap:16px;align-content:start}
-/* Partie : une colonne sur téléphone, deux sur tablette, une vraie table sur grand écran */
-#app.jeu{display:flex;flex-direction:column;gap:12px}.table,.bas{display:contents}
-.jeu .top{order:0}.jeu #end{order:1}.plateau{order:2}.jeu .mate{order:4}.jeu .mine{order:5}.jeu.tot .mine{order:3}.jeu #panel{order:6}
-@media(min-width:700px) and (max-width:999px){#app.jeu{display:grid;grid-template-columns:1fr 1fr;align-items:start}.jeu .top,.plateau,.jeu #end,.jeu .mine,.jeu #panel,.n1 .mate,.n3 .m3{grid-column:1/-1}}
+/* Partie : une colonne sur téléphone. Tablette et grand écran : voir plus bas */
+#app.jeu{display:flex;flex-direction:column;gap:12px}
+.jeu .top{order:0}.jeu #end{order:1}.jeu .talk{order:2;margin:0}.plateau{order:2}.jeu .mate{order:4}.jeu .mine{order:5}.jeu.tot .mine{order:3}.jeu #panel{order:6}
+.top .cond{display:none}
 #panel{position:sticky;bottom:0;margin:0 -14px calc(-12px - env(safe-area-inset-bottom));padding:10px 14px calc(14px + env(safe-area-inset-bottom));background:var(--cream);border:4px solid var(--k);border-width:4px 0 0;border-radius:22px 22px 0 0;z-index:3;display:grid;gap:8px}
 #panel p{font:400 19px/1.2 var(--big)}#panel .num{background:var(--gold);min-width:48px;font:400 22px/1 var(--big);padding:4px 10px}#panel .gr{background:#8fdc78}#panel button svg{width:24px;height:24px;vertical-align:-6px;margin-right:6px}#panel .row{padding-bottom:3px}
 #panel small{font-size:14px;color:var(--dim)}
@@ -113,30 +113,57 @@ dialog{border:4px solid var(--k);border-radius:24px;background:#fff;color:var(--
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 #end{position:relative;z-index:3;text-align:center;margin:12px 0 18px;display:grid;justify-items:center;gap:8px}#end .troupe{display:flex;align-items:flex-end;justify-content:center;width:100%}#end .troupe .bombe{width:min(160px,34%);flex:none;z-index:1}#end .troupe .panda{width:112px;flex:0 1 auto;height:auto;margin:0 -2px 6px}#end .title{font-size:clamp(40px,12vw,72px);margin-top:-.25em;position:relative}#end p{margin-top:8px}#end .row{justify-content:center;margin-top:6px}
 @media(max-width:600px){.court{display:inline}.long{display:none}.top.jeu{flex-wrap:wrap}.top.jeu h2{white-space:nowrap}.stat{font-size:15px}}
-@media(min-width:760px){.mate h3 .vis.cam{width:136px}.w{height:84px}.rack{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}#panel{margin-inline:0;border-width:4px 4px 0}.talk .bombe{width:100px}#last{font-size:18px}}
 @media(min-width:900px){#app.salon{max-width:1400px}.lob{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}.lob>.top,.lob>.stick{grid-column:1/-1}.lob>.stick button,.lob>.stick p{max-width:620px;margin:auto;display:block}}
-@media(min-width:1000px){
-#app.jeu{max-width:1900px;min-height:100vh;padding-inline:20px}
-.jeu #end{order:1}.bas{order:3}.table{order:2;display:grid;gap:14px;align-items:center;flex:1;grid-template-columns:minmax(0,1fr) minmax(360px,.95fr) minmax(0,1fr)}.table.n1{grid-template-columns:minmax(0,1.150fr) minmax(0,1fr)}
-.n3,.n4{grid-template-rows:1fr 1fr}.plateau{grid-column:2;grid-row:1/span 2;align-self:stretch}.n1 .plateau,.n2 .plateau{grid-row:1}
-.m1{grid-column:1;grid-row:1}.n2 .m2{grid-column:3;grid-row:1}.n3 .m2,.n4 .m2{grid-column:1;grid-row:2}.n3 .m3{grid-column:3;grid-row:1/span 2}.n4 .m3{grid-column:3;grid-row:1}.n4 .m4{grid-column:3;grid-row:2}
-.plateau{background:#fff4d6;border:4px solid var(--k);border-radius:26px;padding:14px 18px 18px;box-shadow:0 6px 0 var(--k);display:flex;flex-direction:column;justify-content:space-evenly}
-.cases{gap:10px;flex:1 1 auto;grid-auto-rows:minmax(88px,1fr);max-height:290px}.case{padding:7px 8px 8px 10px;grid-template:auto 1fr auto/1fr}.case .ou{grid-area:2/1;justify-self:end;align-self:center}.case u{grid-area:3/1}.case b{font-size:29px}.case u i{max-width:none;height:10px}.case .ou{width:32px;height:32px}.case .ou svg{width:26px;height:26px}.case .ou s svg{width:16px;height:16px}.case .rd{width:28px;height:28px;right:-20px;margin-top:-14px}.case:nth-child(6n) .rd{right:-16px}
-.plateau .talk{margin:0 0 12px}.plateau .talk .bombe{width:clamp(76px,14vh,170px)}
-.bas{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,430px);gap:14px;align-items:stretch;position:sticky;bottom:0;z-index:3;padding-bottom:12px;margin-bottom:-12px}.fini .bas{position:static;grid-template-columns:1fr}
-.jeu #panel{position:static;margin:0;border-width:4px;border-radius:18px;align-content:center;padding:12px 16px}
-.w{height:62px}
+/* Téléphone couché : deux colonnes, et la page défile */
+@media(min-width:700px) and (max-height:559px){#app.jeu{display:grid;grid-template-columns:1fr 1fr;align-items:start}.jeu>*,.n1 .mate,.n3 .m3{grid-column:1/-1}.jeu .mate:not(.mine){grid-column:auto}.jeu.n1 .m1,.jeu.n3 .m3{grid-column:1/-1}.cases{grid-template-columns:repeat(12,1fr)}.case:nth-child(6n) .rd{right:-14px}.case .ou{width:22px;height:22px}.case .ou svg{width:18px;height:18px}.case b{font-size:19px}}
+/* Tablette et grand écran : tout tient dans l'écran, sans défiler. Chaque main est sur une seule ligne et les fils prennent la place disponible.
+   --f : place d'un fil, --c : place d'un numéro du plateau */
+@media(min-width:700px) and (min-height:560px){
+#app.jeu{--e:clamp(10px,1.2dvh,14px);--cam:clamp(76px,11dvh,150px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--e);max-width:2200px;min-height:100dvh;padding:var(--e) 16px calc(var(--e) + 4px + env(safe-area-inset-bottom))}
+#app.jeu>*{grid-column:1/-1;order:0;margin:0;min-width:0}
+.top h2{font-size:clamp(20px,2.6dvh,30px)}.top .cond{display:block;font:500 14px/1.25 Fredoka,sans-serif;margin-top:3px}.talk .cond{display:none}
+.jeu .talk .bombe{width:auto;height:clamp(78px,10.5dvh,130px)}.jeu #last{font-size:clamp(16px,1.9dvh,21px);min-height:clamp(76px,9.500dvh,120px)}#last .cri{font-size:1.15em}
+.plateau{background:#fff4d6;border:4px solid var(--k);border-radius:20px;padding:8px;box-shadow:0 4px 0 var(--k)}
+.cases{--c:calc(100cqw/6);--s:clamp(22px,3dvh,34px);container-type:inline-size;gap:8px}
+.case{min-height:clamp(62px,7dvh,104px);padding:6px 6px 8px 9px}.case b{font-size:clamp(21px,min(var(--c)*.3,3.6dvh),42px)}.case u i{max-width:none;height:clamp(8px,1.1dvh,13px)}
+.case .ou{width:clamp(26px,min(var(--c)*.36,4dvh),44px);height:auto;aspect-ratio:1}.case .ou svg{width:80%;height:80%}.case .ou s{width:50%}.case .ou s svg{width:100%;height:auto}
+.case .rd,.case:nth-child(6n) .rd{width:var(--s);height:var(--s);margin-top:calc(var(--s)/-2);right:calc(var(--s)/-2 - 7px)}
+.mate.now{box-shadow:0 0 0 4px var(--gold),0 0 0 7px var(--k)}.mate{display:flex;flex-direction:column;padding:6px 10px 8px;position:relative}.mate h3{font-size:clamp(18px,2.2dvh,25px);flex:none}
+.rack{--f:calc(100cqw/var(--n));--b:clamp(30px,min(var(--f)*.72,5.4dvh),70px);container-type:inline-size;flex:1 1 auto;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0}
+.w{height:auto;min-height:46px;max-height:max(190px,27dvh);align-self:stretch}.fini .w{min-height:72px}
+.w::before{width:calc(var(--b)*.68);margin-left:calc(var(--b)*-.34)}
+.w b{min-width:var(--b);height:var(--b);border-radius:calc(var(--b)/2);font-size:calc(var(--b)*.56)}.w b.sm{font-size:max(11px,calc(var(--b)*.32))}.w b svg{width:calc(var(--b)*.62);height:calc(var(--b)*.62)}
+.w .seen,.w .th{font-size:clamp(11px,calc(var(--b)*.32),16px)}.w .seen{right:calc(50% - var(--b)*.72)}
+/* La caméra se range à gauche des fils, pour ne pas manger la hauteur */
+.jeu .mate:has(.vis.cam){padding-left:calc(var(--cam) + 16px);min-height:calc(var(--cam) + 14px)}.jeu .mate h3 .vis.cam{position:absolute;left:8px;top:50%;translate:0 -50%;width:var(--cam);margin:0}
+.jeu #panel{position:sticky;bottom:0;border-width:4px;border-radius:18px;padding:10px 14px;align-content:center;min-height:126px}
+#panel .row{gap:8px}#panel .ot{display:grid;justify-items:center;align-content:center;gap:2px;min-width:88px;min-height:56px;padding:3px 6px;font-size:14px;line-height:1.1}#panel .ot svg{margin:0}#panel .row:has(.ot:nth-child(7)) .ot{min-width:52px;min-height:48px}#panel .row:has(.ot:nth-child(7)) .lb{display:none}
 }
-@media(min-width:1000px) and (max-width:1299px){.rack{grid-template-columns:repeat(auto-fill,minmax(36px,1fr))}.case{padding:6px 5px 7px 7px}.case b{font-size:23px}.case .ou{width:27px;height:27px}.case .ou svg{width:22px;height:22px}.plateau{padding-inline:14px}}
-/* Assez large : chaque chevalet tient sur une seule ligne */
-@media(min-width:1300px){.rack{grid-template-columns:repeat(var(--d),minmax(0,68px))}.mine .rack{grid-template-columns:repeat(var(--n),minmax(0,90px))}.w{height:clamp(62px,11.500vh,124px)}.w b{min-width:28px;height:28px;font-size:16px;padding:0 1px}.mine .w b{min-width:34px;height:34px;border-radius:17px;font-size:19px}.w b.tag{border-radius:9px}}
-@media(min-width:1000px) and (max-height:840px){.plateau{padding:10px 14px 14px}.plateau .talk{margin-bottom:8px}#app.jeu{gap:8px;padding-top:8px}}
-@media(min-width:1700px) and (min-height:900px){.w b,.mine .w b{min-width:38px;height:38px;border-radius:19px;font-size:22px}.w b.tag{border-radius:11px}.w::before{width:26px;margin-left:-13px}.case b{font-size:38px}.case{padding:12px 12px 13px 14px}.case .ou{width:42px;height:42px}.case .ou svg{width:34px;height:34px}.case .ou s svg{width:20px;height:20px}.case u i{height:14px}.mate{padding:12px 14px}.mate h3{font-size:24px}.mate h3 .vis{width:76px}.mate h3 .vis.cam{width:210px}#last{font-size:20px}#last .cri{font-size:26px}.jeu #panel{font-size:19px}
-.cases{max-height:330px}}
-/* Ma caméra se range à côté de mes fils, pour ne pas manger le plateau */
-@media(min-width:1000px){.jeu:not(.fini) .mine:has(.vis.cam){display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center}.jeu:not(.fini) .mine:has(.vis.cam) h3{grid-row:1/span 2;width:132px;gap:2px 8px}.jeu:not(.fini) .mine .vis.cam{width:112px;margin:0}}
-/* Très haut : la bombe trône au-dessus de sa bulle */
-@media(min-width:1300px) and (min-height:950px){.table:not(.n1) .talk{flex-direction:column;gap:18px}.table:not(.n1) .talk .bombe{width:min(24vh,250px)}.table:not(.n1) .talk>#last{flex:none;width:100%;text-align:center}.table:not(.n1) #last::before{left:50%;top:-11px;margin:0 0 0 -9px;transform:rotate(135deg)}}
+/* Debout : tout le monde l'un sous l'autre */
+@media(min-width:700px) and (min-height:560px) and (max-aspect-ratio:1/1){
+.jeu.n1{grid-template-rows:min-content min-content min-content repeat(2,auto) min-content}.jeu.n2{grid-template-rows:min-content min-content min-content repeat(3,auto) min-content}.jeu.n3{grid-template-rows:min-content min-content min-content repeat(4,auto) min-content}.jeu.n4{grid-template-rows:min-content min-content min-content repeat(5,auto) min-content}
+#app.jeu{--cam:clamp(64px,7.5dvh,120px)}.case .ou{width:clamp(24px,3.1dvh,42px)}.jeu.n4 .rack{--b:clamp(30px,min(var(--f)*.72,4dvh),56px)}.jeu .talk .bombe{height:clamp(66px,7.5dvh,120px)}.jeu #last{min-height:clamp(64px,7dvh,110px);padding-block:4px}.case{min-height:clamp(56px,6dvh,96px)}
+@media(max-height:1000px){.jeu #panel{min-height:114px;padding-block:6px}}
+/* À cinq, le nom passe à gauche des fils */
+.jeu.n4 .mate:not(:has(.vis.cam)){flex-direction:row;align-items:stretch;gap:8px}.jeu.n4 .mate:not(:has(.vis.cam)) h3{width:160px;align-content:center;gap:3px 6px}.jeu.n4 .mate .rack{margin:0}
+}
+/* Couché : la bombe monte dans la barre du haut, les numéros sont en frise, et on joue dans le sens des aiguilles d'une montre */
+@media(min-width:700px) and (min-height:560px) and (min-aspect-ratio:1/1){
+.top h2{flex:0 1 25%;margin-right:auto}
+#app.jeu>.top{grid-row:1}#app.jeu>.talk{grid-area:1/4/2/9;gap:12px}
+.cases{--c:calc(100cqw/12);grid-template-columns:repeat(12,1fr)}.case{min-height:clamp(62px,10dvh,120px)}
+.jeu.n1{grid-template-rows:min-content min-content auto minmax(190px,auto)}.jeu.n2{grid-template-rows:min-content min-content repeat(3,auto) min-content}.jeu.n3{grid-template-rows:min-content min-content repeat(2,auto) min-content}.jeu.n4{grid-template-rows:min-content min-content repeat(2,auto) min-content}.n4>#panel{min-height:max(178px,23dvh)}
+#app.jeu.n1:not(.fini)>.mine,#app.jeu.n4:not(.fini)>.mine{grid-column:1/9}#app.jeu.n1>#panel,#app.jeu.n4>#panel{grid-column:9/-1}
+#app.n3>.m1{grid-area:3/1/4/7}#app.n3>.m2{grid-area:3/7/4/13}#app.n3>.mine{grid-area:4/1/5/7}#app.n3>.m3{grid-area:4/7/5/13}
+#app.n4>.m2{grid-area:3/1/4/7}#app.n4>.m3{grid-area:3/7/4/13}#app.n4>.m1{grid-area:4/1/5/7}#app.n4>.m4{grid-area:4/7/5/13}
+/* À trois et quatre, l'action est une barre : la phrase à gauche, les boutons à droite */
+.n2>#panel,.n3>#panel{min-height:98px}.n2>#panel:has(>.row),.n3>#panel:has(>.row){grid-template-columns:fit-content(36%) minmax(0,1fr);column-gap:22px}:is(.n2,.n3)>#panel>.row{grid-column:2;grid-row:1/span 2;align-self:center}:is(.n2,.n3)>#panel>p:not(:has(~small)){grid-row:1/span 2;align-self:center}
+}
+@media(min-width:1300px) and (min-height:900px){#panel{gap:12px}#panel p{font-size:24px}#panel small{font-size:17px}#panel .row{gap:12px}#panel button{font-size:18px}#panel .num{min-width:62px;min-height:58px;font-size:27px}#panel .ot{min-width:112px;min-height:66px;font-size:16px}#panel .ot svg{width:30px;height:30px}}
+/* Le bandeau « connexion perdue » prend sa place sur la hauteur */
+@media(min-width:700px) and (min-height:560px){#net:not([hidden])~#app.jeu{min-height:calc(100dvh - 42px)}}
+/* Fin de partie : le bilan d'abord, la page défile */
+@media(min-width:700px) and (min-height:560px){#app.jeu.fini{grid-template-rows:none;align-content:start}#app.jeu.fini>*{grid-row:auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="net" role="status" hidden></div>
@@ -148,7 +175,7 @@ dialog{border:4px solid var(--k);border-radius:24px;background:#fff;color:var(--
 <script>
 {
 const S=Sim,R=Room,B=Bombe,$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const VERSION='4';
+const VERSION='4.1';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');   // les prénoms viennent du réseau
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('pas-le-rouge-'+k));v===null?localStorage.removeItem('pas-le-rouge-'+k):localStorage.setItem('pas-le-rouge-'+k,JSON.stringify(v))}catch{return null}};
 const tab=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem('pas-le-rouge-'+k);v===null?sessionStorage.removeItem('pas-le-rouge-'+k):sessionStorage.setItem('pas-le-rouge-'+k,v)}catch{return null}};
@@ -299,7 +326,7 @@ function canPick(g,p){ // quels râteliers répondent au doigt en ce moment
 const tb=(k,i)=>btn('gear',I(IC[k])+`<span class="lb">${S.GEAR[k].name}</span>`,'ot',`${i==null?'':`data-v="${i}" `}aria-label="${S.GEAR[k].name}" title="${S.GEAR[k].does}"`);
 const usable=(g,b)=>g.phase==='play'&&g.turn===g.you&&b.open&&!b.used&&!(g.armed&&(b.g==='gants'||b.g==='pince'))&&!(b.g==='pile'&&!g.gear.some((k,p)=>k&&g.used[p]));
 const know=(g,p)=>Object.entries(g.know[p]).map(([v,k])=>`<span class="chip">${k.exact?k.n?`a ${k.n} × <b>${v}</b>`:`pas de <b>${v}</b>`:`a un <b>${v}</b>`}</span>`).join('')+(g.redCount[p]!=null?`<span class="chip">${g.redCount[p]||'aucun'} rouge${g.redCount[p]>1?'s':''}</span>`:'');
-const rack=(g,p)=>g.racks.map((k,r)=>k.p===p?`<div class="rack" style="--n:${k.w.length};--d:${k.w.length>14?Math.ceil(k.w.length/2):k.w.length}">${k.w.map((w,i)=>wire(g,r,i,canPick(g,p)&&!(p===g.you&&mode!=='stetho'&&w.k!=='b'))).join('')}</div>`:'').join('');
+const rack=(g,p)=>g.racks.map((k,r)=>k.p===p?`<div class="rack" style="--n:${Math.max(...g.racks.filter(x=>x.p===p).map(x=>x.w.length))}">${k.w.map((w,i)=>wire(g,r,i,canPick(g,p)&&!(p===g.you&&mode!=='stetho'&&w.k!=='b'))).join('')}</div>`:'').join('');
 const btn=(d,t,c='',x='')=>`<button class="${c}" data-do="${d}" ${x}>${t}</button>`;
 const nums=(g,f)=>[...new Set(g.racks.filter(k=>k.p===g.you).flatMap(k=>k.w).filter(w=>w.k==='b'&&!w.cut).map(w=>w.v))].filter(f||(()=>1)).sort((a,b)=>a-b);
 
@@ -325,17 +352,17 @@ const absent=g=>V.seats.map((s,i)=>s.on||s.sub||(g.phase==='hint'?g.hinted[i]:g.
 
 function game(){
  const g=V.g,l=L(),over=g.phase==='won'||g.phase==='lost',order=Array.from({length:g.n-1},(_,k)=>(g.you+1+k)%g.n),first=g.phase==='hint'&&!g.hinted[g.you]||mode==='etiquette'; // ses fils en haut quand il faut les toucher
- const top=`<div class="top jeu"><h2><span class="court">Bombe </span>${V.level+1}<span class="long">. ${l.name}</span></h2><span class="stat${g.fuse<1?' low':''}" role="img" aria-label="Ratés encore permis : ${g.fuse}" title="Ratés encore permis">${g.fuse?g.fuse>4?g.fuse+' '+I(FUSE,'0 0 14 22'):Array(g.fuse).fill(I(FUSE,'0 0 14 22')).join(''):'0 fusible'}</span>${g.moves!=null?`<span class="stat${g.moves<4?' low':''}">${g.moves} tour${g.moves>1?'s':''}</span>`:''}<span class="outils">${avBtns()}${btn('menu',I('<path stroke="#2a1a3e" stroke-width="3.200" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>'),'av','aria-label="Menu" title="Menu"')}</span></div>`;
+ const cond=[l.red?(l.red[0]===l.red[1]?`${l.red[0]} fil${l.red[0]>1?'s':''} rouge${l.red[0]>1?'s':''}, rangé${l.red[0]>1?'s':''} à l’étoile`:`${l.red[0]} fil${l.red[0]>1?'s':''} rouge${l.red[0]>1?'s':''} parmi les ${l.red[1]} étoiles`):'',greens(g)>0?`${greens(g)} vert${greens(g)>1?'s':''} à trouver`:''].filter(Boolean).join(' · ');
+ const top=`<div class="top jeu"><h2><span class="court">Bombe </span>${V.level+1}<span class="long">. ${l.name}</span>${cond?`<small class="cond">${cond}</small>`:''}</h2><span class="stat${g.fuse<1?' low':''}" role="img" aria-label="Ratés encore permis : ${g.fuse}" title="Ratés encore permis">${g.fuse?g.fuse>4?g.fuse+' '+I(FUSE,'0 0 14 22'):Array(g.fuse).fill(I(FUSE,'0 0 14 22')).join(''):'0 fusible'}</span>${g.moves!=null?`<span class="stat${g.moves<4?' low':''}">${g.moves} tour${g.moves>1?'s':''}</span>`:''}<span class="outils">${avBtns()}${btn('menu',I('<path stroke="#2a1a3e" stroke-width="3.200" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>'),'av','aria-label="Menu" title="Menu"')}</span></div>`;
  const board=`<div class="cases">${g.left.map((n,i)=>{const v=i+1,x=g.box.findIndex(b=>b.v===v),b=g.box[x],st=!b?'':b.used?'fini':b.open?'pret':'ferme',d=b?`${S.GEAR[b.g].name}, ${b.used?'déjà utilisé':b.open?'à utiliser':'à débloquer'}`:'',T=b?'button':'div';
   return`<${T} class="case${n?'':' ok'} ${st}${b&&usable(g,b)?' moi':''}" ${b?`data-do="cell" data-v="${x}"`:'role="group"'} aria-label="Numéro ${v}, ${n?n+' fils en place':'terminé'}${d?'. '+d:''}" title="${d||(n?n+' fils en place':'Terminé')}"><b>${v}</b><u>${[0,1,2,3].map(k=>`<i class="${k<n?'':'x'}"></i>`).join('')}</u>${b?`<span class="ou">${I(IC[b.g])}${st==='ferme'?`<s>${I(LOCK)}</s>`:''}</span>`:''}${g.reds.includes(v)?`<span class="rd" title="Un fil rouge peut être rangé ici">${I(SPARK)}</span>`:''}</${T}>`}).join('')}</div>`;
- const cond=[l.red?(l.red[0]===l.red[1]?`${l.red[0]} fil${l.red[0]>1?'s':''} rouge${l.red[0]>1?'s':''}, rangé${l.red[0]>1?'s':''} à l’étoile`:`${l.red[0]} fil${l.red[0]>1?'s':''} rouge${l.red[0]>1?'s':''} parmi les ${l.red[1]} étoiles`):'',greens(g)>0?`${greens(g)} vert${greens(g)>1?'s':''} à trouver`:''].filter(Boolean).join(' · ');
  const mate=(p,k)=>{const s=V.seats[p],me=p===g.you,now=g.phase==='play'&&g.turn===p;return`<section class="mate${me?' mine':' m'+(k+1)}${now?' now':''}" aria-label="${me?'Tes fils':'Fils de '+esc(s.name)}"><h3>${face(p,mine(g,p))}${me?'Tes fils':esc(s.name)}${g.gear[p]?`<span class="${g.used[p]?'used':''}" title="${S.GEAR[g.gear[p]].name}${g.used[p]?' (déjà utilisé)':''}">${I(IC[g.gear[p]])}</span>`:''}${now&&!me?'<span class="turn">joue</span>':''}${g.phase==='hint'&&!me?`<em>${g.hinted[p]?'prêt':'choisit son indice…'}</em>`:''}${s.sub?'<em>robot remplaçant</em>':s.on?'':'<em>déconnecté</em>'}${know(g,p)}</h3>${rack(g,p)}</section>`};
  const el=performance.now()-evAt,aie=evAt&&el<500&&g.ev?.ok===false;
- const talk=`<div class="talk"><div ${aie?`class="aie" style="--t:-${Math.round(el)}ms"`:''}>${B.svg(mood(g))}</div><div id="last" aria-live="polite"><span class="cri">${colle(cri(g))}</span><span>${colle(evText(g.ev)||l.tip)}</span>${cond?`<small>${cond}</small>`:''}</div></div>`;
+ const talk=`<div class="talk"><div ${aie?`class="aie" style="--t:-${Math.round(el)}ms"`:''}>${B.svg(mood(g))}</div><div id="last" aria-live="polite"><span class="cri">${colle(cri(g))}</span><span>${colle(evText(g.ev)||l.tip)}</span>${cond?`<small class="cond">${cond}</small>`:''}</div></div>`;
  const why={red:'Le fil rouge a été coupé.',fuse:'Il n’y avait plus de fusible.',moves:'La mèche est arrivée au bout.'}[g.why];
  const end=over?`<section id="end"><div class="troupe">${V.seats.map((s,i)=>(i===Math.ceil(V.seats.length/2)?B.svg(mood(g)):'')+Panda.full(s.look,mine(g,i))).join('')}</div><h2 class="title">${g.phase==='won'?'Sauvés !':'BOUM !'}</h2><div class="card"><div id="last2">${colle(evText(g.ev))}</div><p>${g.phase==='won'?(V.level+1===S.LEVELS.length?'C’était la dernière. Elle vous invite tous au feu d’artifice.':'Elle vous adore. La suivante est moins commode.'):why+' Elle ne vous parle plus.'}</p>${host()?`<div class="row">${g.phase==='won'&&V.level+1<S.LEVELS.length?btn('next','Bombe suivante','go'):btn('again','Rejouer cette bombe','go')}${btn('lobby','Retour au salon')}</div>`:'<p class="dim">L’hôte choisit la suite.</p>'}</div></section>`:'';
- $('app').className='jeu'+(first?' tot':'')+(over?' fini':'');
- return top+end+`<div class="table n${g.n-1}"><section class="plateau" aria-label="Plateau">${over?'':talk}${board}</section>${order.map(mate).join('')}</div><div class="bas">${mate(g.you)}${over?'':`<div id="panel">${panel(g)}</div>`}</div>`}
+ $('app').className='jeu n'+(g.n-1)+(first?' tot':'')+(over?' fini':'');
+ return top+end+`${over?'':talk}<section class="plateau" aria-label="Plateau">${board}</section>${order.map(mate).join('')}${mate(g.you)}${over?'':`<div id="panel">${panel(g)}</div>`}`}
 
 function lobby(){
  const n=V.seats.length,me=V.seats[V.you],l=L(),off=host()?'':'disabled style="opacity:1"';
