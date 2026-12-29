@@ -58,6 +58,7 @@ ul{list-style:none;margin:0;padding:0}
 .lob .card>*+*{margin-top:12px}
 .stick{position:sticky;bottom:0;padding:6px 0 14px;margin-bottom:-12px;z-index:2}.stick button{width:100%;font:400 21px/1.1 var(--big);min-height:58px}.stick button:disabled{opacity:1;background:#ffe3b8;color:var(--dim)}.stick p{text-align:center;padding:10px;background:#fff;border:3px solid var(--k);border-radius:14px;font-weight:600}
 /* Partie */
+.gears small.bref,.ot .lb i{display:none}.neuf,.quoi{display:flex;align-items:center;gap:8px}.neuf{margin-top:1px;font-size:.88em;line-height:1.15}.neuf svg{width:24px;height:24px;flex:none}#panel .quoi svg{width:28px;height:28px;flex:none}
 .top{display:flex;align-items:center;gap:8px}.top h2{font-size:clamp(18px,5.200vw,24px);flex:1 1 0}.top button{padding:4px 12px}.top .stat{flex:none}
 .stat{display:inline-flex;align-items:center;gap:4px;font-weight:600}.stat svg{width:14px;height:22px;margin-right:-1px}.stat.low{background:var(--red);color:#fff;border:3px solid var(--k);border-radius:10px;padding:2px 8px}
 .cases{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
@@ -95,7 +96,7 @@ ul{list-style:none;margin:0;padding:0}
 .w .th{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:#7fdcf5;border:2px solid var(--k);border-radius:7px;font-size:11px;line-height:1;padding:2px 4px;font-weight:600;white-space:nowrap}
 .notice p{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;margin:8px 0}.notice svg{width:28px;height:28px}
 @media(max-width:699px){.case{padding-inline:5px 3px;column-gap:0}.case b{font-size:18px}.case .ou{width:22px;height:22px}.case .ou svg{width:19px;height:19px}#panel .ot~.ot .lb,#panel .ot:has(~.ot) .lb{display:none}#panel .ot~.ot,#panel .ot:has(~.ot){flex:0 0 auto;padding-inline:12px}
-.gears.petits{grid-template-columns:1fr 1fr;gap:10px}.gears.petits small{display:none}.gears.petits button{grid-template-columns:26px 1fr;gap:0 7px;padding:6px 5px;min-height:50px}.gears.petits svg{width:26px;height:26px}.gears.petits b{font-size:14px;line-height:1.15}}
+.gears.petits{grid-template-columns:1fr 1fr;gap:10px}#app .gears.petits small:not(.bref){display:none}#app .gears.petits small.bref{display:block;font-size:13px;line-height:1.15}.gears.petits button{grid-template-columns:26px 1fr;gap:0 7px;padding:6px 5px;min-height:50px}.gears.petits svg{width:26px;height:26px}.gears.petits b{font-size:14px;line-height:1.15}}
 @media(max-width:359px){.case{padding-inline:3px 1px;border-width:2px}.case b{font-size:16px}.case .ou{width:18px;height:18px}.case .ou svg{width:16px;height:16px}.case .ou s svg{width:11px;height:11px}.case u{gap:2px}}
 h4{margin:14px 0 6px;font:400 17px/1.2 var(--big)}.seg button{flex:1 1 auto}.gears.petits button{padding:6px 10px}.col{display:grid;gap:16px;align-content:start}
 /* Partie : une colonne sur téléphone. Tablette et grand écran : voir plus bas */
@@ -138,7 +139,7 @@ dialog{border:4px solid var(--k);border-radius:24px;background:#fff;color:var(--
 /* La caméra se range à gauche des fils, pour ne pas manger la hauteur */
 .jeu .mate:has(.vis.cam){padding-left:calc(var(--cam) + 16px);min-height:calc(var(--cam) + 14px)}.jeu .mate h3 .vis.cam{position:absolute;left:8px;top:50%;translate:0 -50%;width:var(--cam);margin:0}
 .jeu #panel{position:sticky;bottom:0;border-width:4px;border-radius:18px;padding:10px 14px;align-content:center;min-height:126px}
-#panel .row{gap:8px}#panel .ot{display:grid;justify-items:center;align-content:center;gap:2px;min-width:88px;min-height:56px;padding:3px 6px;font-size:14px;line-height:1.1}#panel .ot svg{margin:0}#panel .row:has(.ot:nth-child(7)) .ot{min-width:52px;min-height:48px}#panel .row:has(.ot:nth-child(7)) .lb{display:none}
+#panel .row{gap:8px}#panel .ot{display:grid;justify-items:center;align-content:center;gap:2px;min-width:88px;min-height:56px;padding:3px 6px;font-size:14px;line-height:1.1}#panel .ot svg{margin:0}#panel .lb i{display:block;font:500 13px/1.15 Fredoka,sans-serif;color:var(--dim)}#panel .row:has(.ot:nth-child(7)) .ot{min-width:52px;min-height:48px}#panel .row:has(.ot:nth-child(7)) .lb{display:none}
 }
 /* Debout : tout le monde l'un sous l'autre */
 @media(min-width:700px) and (min-height:560px) and (max-aspect-ratio:1/1){
@@ -161,6 +162,8 @@ dialog{border:4px solid var(--k);border-radius:24px;background:#fff;color:var(--
 .jeu>#panel{min-height:98px}.jeu>#panel:has(>.row){grid-template-columns:fit-content(36%) minmax(0,1fr);column-gap:22px}.jeu>#panel>.row{grid-column:2;grid-row:1/span 2;align-self:center}.jeu>#panel>p:not(:has(~small)){grid-row:1/span 2;align-self:center}
 }
 @media(min-width:1300px) and (min-height:900px){#panel{gap:12px}#panel p{font-size:24px}#panel small{font-size:17px}#panel .row{gap:12px}#panel button{font-size:18px}#panel .num{min-width:62px;min-height:58px;font-size:27px}#panel .ot{min-width:112px;min-height:66px;font-size:16px}#panel .ot svg{width:30px;height:30px}}
+/* L'effet sous le nom de l'outil, tant qu'il y a la place */
+@media(max-width:1299px){#panel .row:has(.ot:nth-child(5)) .lb i{display:none}}#panel .row:has(.ot:nth-child(7)) .lb i{display:none}
 /* Le bandeau « connexion perdue » prend sa place sur la hauteur */
 @media(min-width:700px) and (min-height:560px){#net:not([hidden])~#app.jeu{min-height:calc(100dvh - 42px)}}
 /* Fin de partie : le bilan d'abord, la page défile */
@@ -176,7 +179,7 @@ dialog{border:4px solid var(--k);border-radius:24px;background:#fff;color:var(--
 <script>
 {
 const S=Sim,R=Room,B=Bombe,$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const VERSION='4.2';
+const VERSION='4.3';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');   // les prénoms viennent du réseau
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('pas-le-rouge-'+k));v===null?localStorage.removeItem('pas-le-rouge-'+k):localStorage.setItem('pas-le-rouge-'+k,JSON.stringify(v))}catch{return null}};
 const tab=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem('pas-le-rouge-'+k);v===null?sessionStorage.removeItem('pas-le-rouge-'+k):sessionStorage.setItem('pas-le-rouge-'+k,v)}catch{return null}};
@@ -298,10 +301,10 @@ function face(i,mood){const s=V.seats[i],l=Visio.look(i),c=l.cam?Panda.cadre(s.l
 /* ---------- Affichage ---------- */
 const tagTxt=t=>t==='r'?I(SPARK):t==='g'?I(PLUS):t;
 const wName=(w,t)=>w.k==='r'||t==='r'?'rouge':w.k==='g'||t==='g'?'vert':w.v??t??'caché';
-function evText(e){
+function evText(e,bulle){
  if(!e)return'';const b=x=>`<b>${esc(x)}</b>`,me=e.by===V.g.you,who=me?'<b>Tu</b>':b(names(e.by)),as=me?'as':'a',tg=V.g.racks[e.r]?.p,to=tg==null?'':tg===V.g.you?'chez <b>toi</b>':'chez '+b(names(tg)),T={r:'rouge',g:'vert'};
  if(e.t==='hint')return`${who} ${as} montré un fil : ${b(e.tag)}.`;
- const neuf=(e.open||[]).map(k=>` <span class="yes">Outil débloqué : ${S.GEAR[k].name} !</span>`).join('');
+ const neuf=bulle?'':(e.open||[]).map(k=>` <span class="yes">Outil débloqué : ${S.GEAR[k].name} !</span>`).join('');
  if(e.t==='solo')return`${who} ${as} coupé seul les ${e.at.length} derniers ${b(e.v)}. <span class="yes">Bravo !</span>`+neuf;
  if(e.t==='cut'||e.t==='green'){const v=e.v==null?'vert':e.v;return`${who} ${as} annoncé ${b(v)} ${to} : `+(e.ok?`<span class="yes">c’est coupé${e.t==='green'?', un fusible de plus':''} !</span>`:e.tag==='r'&&!e.safe?'<span class="no">c’était le rouge…</span>':`<span class="no">raté, c’est ${T[e.tag]?'un fil '+T[e.tag]:b(e.tag)}${e.tag==='g'?', il est gâché':''}.</span>${e.safe?' Les gants ont tout pris.':''}`)+neuf}
  const g=S.GEAR[e.g].name;
@@ -309,7 +312,7 @@ function evText(e){
  if(e.g==='radio')return`Radio, qui a des ${b(e.v)} ? `+e.n.map((n,i)=>`${esc(i===V.g.you?'toi':names(i))} ${n}`).join(', ')+'.';
  if(e.g==='stetho')return`Stéthoscope ${to} : les deux fils sont ${b(e.same?'identiques':'différents')}.`;
  if(e.g==='lampe')return`Lampe : ${e.p===V.g.you?'<b>tu</b> '+(e.n?'as':'n’as'):b(names(e.p))+(e.n?' a':' n’a')} ${b(e.n?e.n+' fil'+(e.n>1?'s':'')+' rouge'+(e.n>1?'s':''):'aucun fil rouge')}.`;
- if(e.g==='thermo')return`Thermomètre ${to} : ce fil est entre ${b(e.th==='bas'?'1 et '+V.g.left.length/2:V.g.left.length/2+1+' et '+V.g.left.length)}.`;
+ if(e.g==='thermo')return`Thermomètre ${to} : ce fil est rangé entre ${b(e.th==='bas'?'1 et '+V.g.left.length/2:V.g.left.length/2+1+' et '+V.g.left.length)}.`;
  if(e.g==='fusible')return`${who} ${as} posé un fusible de secours. <span class="yes">Un raté de plus permis !</span>`;
  if(e.g==='pile')return`Pile neuve : ${e.p===V.g.you?'<b>tu</b> peux':b(names(e.p))+' peut'} réutiliser son outil.`.replace('</b> peux réutiliser son','</b> peux réutiliser ton');
  return`${who} ${as} sorti l’outil ${b(g)}.`}
@@ -324,7 +327,7 @@ function canPick(g,p){ // quels râteliers répondent au doigt en ce moment
  const me=p===g.you;if(g.phase==='hint')return me&&!g.hinted[p];if(g.phase!=='play'||g.turn!==g.you)return false;
  if(mode==='etiquette')return me;if(mode==='stetho')return true;if(mode==='thermo')return!me;if(mode)return false;return!me}
 // Bouton d'outil : l'icône seule sur téléphone, avec son nom ailleurs
-const tb=(k,i)=>btn('gear',I(IC[k])+`<span class="lb">${S.GEAR[k].name}</span>`,'ot',`${i==null?'':`data-v="${i}" `}aria-label="${S.GEAR[k].name}" title="${S.GEAR[k].does}"`);
+const tb=(k,i)=>btn('gear',I(IC[k])+`<span class="lb">${S.GEAR[k].name}<i>${colle(S.GEAR[k].bref)}</i></span>`,'ot',`${i==null?'':`data-v="${i}" `}aria-label="${S.GEAR[k].name}" title="${S.GEAR[k].does}"`);
 const usable=(g,b)=>g.phase==='play'&&g.turn===g.you&&b.open&&!b.used&&!(g.armed&&(b.g==='gants'||b.g==='pince'))&&!(b.g==='pile'&&!g.gear.some((k,p)=>k&&g.used[p]));
 const know=(g,p)=>Object.entries(g.know[p]).map(([v,k])=>`<span class="chip">${k.exact?k.n?`a ${k.n} × <b>${v}</b>`:`pas de <b>${v}</b>`:`a un <b>${v}</b>`}</span>`).join('')+(g.redCount[p]!=null?`<span class="chip">${g.redCount[p]||'aucun'} rouge${g.redCount[p]>1?'s':''}</span>`:'');
 const rack=(g,p)=>g.racks.map((k,r)=>k.p===p?`<div class="rack" style="--n:${Math.max(...g.racks.filter(x=>x.p===p).map(x=>x.w.length))}">${k.w.map((w,i)=>wire(g,r,i,canPick(g,p)&&!(p===g.you&&mode!=='stetho'&&w.k!=='b'))).join('')}</div>`:'').join('');
@@ -332,21 +335,21 @@ const btn=(d,t,c='',x='')=>`<button class="${c}" data-do="${d}" ${x}>${t}</butto
 const nums=(g,f)=>[...new Set(g.racks.filter(k=>k.p===g.you).flatMap(k=>k.w).filter(w=>w.k==='b'&&!w.cut).map(w=>w.v))].filter(f||(()=>1)).sort((a,b)=>a-b);
 
 function panel(g){
- const G=S.GEAR,my=g.gear[g.you],mienne=!g.used[g.you]&&!(g.armed&&(my==='gants'||my==='pince')),no=btn('cancel','Annuler','link');
+ const G=S.GEAR,my=g.gear[g.you],mienne=!g.used[g.you]&&!(g.armed&&(my==='gants'||my==='pince')),no=btn('cancel','Annuler','link'),quoi=(k,faire)=>`<p class="quoi">${I(IC[k])}<span>${G[k].name}${faire?' : '+colle(faire):''}</span></p><small>${colle(G[k].does)}</small>`;
  if(g.phase==='hint'){
   if(g.hinted[g.you]){const w=g.hinted.map((h,i)=>h?'':esc(names(i))).filter(Boolean);return`<p>Indice donné. On attend ${w.join(', ')}.</p>`+absent(g)}
   return sel?`<p>Montrer ce fil à tout le monde ?</p><div class="row">${btn('hint','Montrer ce '+g.racks[sel.r].w[sel.i].v,'go')}${no}</div>`:`<p>Choisis un de tes fils à montrer aux autres.</p><small>C’est ton seul indice gratuit${L().blur?'. L’étiquette dira juste pair ou impair':''}. Un numéro que tu as en double est souvent un bon choix.</small>`}
  if(g.turn!==g.you)return`<p>C’est à ${esc(names(g.turn))} de jouer…</p>`+absent(g);
- if(mode==='radio')return`<p>Radio : quel numéro demandes-tu ?</p><div class="row">${g.left.map((n,i)=>n?btn('radio',i+1,'num',`data-v="${i+1}"`):'').join('')}${no}</div>`;
- if(mode==='lampe')return`<p>Lampe : qui éclaires-tu ?</p><div class="row">${V.seats.map((s,i)=>i===g.you?'':btn('lampe',esc(s.name),'go',`data-v="${i}"`)).join('')}${no}</div>`;
- if(mode==='etiquette')return sel?`<p>Étiqueter ce fil ?</p><div class="row">${btn('gearwire','Montrer ce '+g.racks[sel.r].w[sel.i].v,'go')}${no}</div>`:`<p>Étiquette : touche un de tes fils.</p><div class="row">${no}</div>`;
- if(mode==='stetho')return sel?`<p>Comparer ces deux fils voisins ?</p><div class="row">${btn('gearwire','Écouter','go')}${no}</div>`:`<p>Stéthoscope : touche un fil, il sera comparé à son voisin de droite.</p><div class="row">${no}</div>`;
- if(mode==='thermo')return sel?`<p>Prendre la température de ce fil ?</p><small>${G.thermo.does}</small><div class="row">${btn('gearwire','Mesurer','go')}${no}</div>`:`<p>Thermomètre : touche un fil chez un coéquipier.</p><div class="row">${no}</div>`;
- if(mode==='pile')return`<p>Pile neuve : à qui rends-tu son outil ?</p><div class="row">${V.seats.map((s,i)=>g.gear[i]&&g.used[i]?btn('lampe',i===g.you?'Moi':esc(s.name),'go',`data-v="${i}"`):'').join('')}${no}</div>`;
- if(mode)return`<p>${G[mode].name}</p><small>${G[mode].does}</small><div class="row">${btn('gearnow','Utiliser maintenant','go')}${no}</div>`;
+ if(mode==='radio')return quoi('radio','quel numéro ?')+`<div class="row">${g.left.map((n,i)=>n?btn('radio',i+1,'num',`data-v="${i+1}"`):'').join('')}${no}</div>`;
+ if(mode==='lampe')return quoi('lampe','quel joueur ?')+`<div class="row">${V.seats.map((s,i)=>i===g.you?'':btn('lampe',esc(s.name),'go',`data-v="${i}"`)).join('')}${no}</div>`;
+ if(mode==='etiquette')return quoi('etiquette',sel?'ce fil ?':'touche un de tes fils')+(sel?`<div class="row">${btn('gearwire','Montrer ce '+g.racks[sel.r].w[sel.i].v,'go')}${no}</div>`:`<div class="row">${no}</div>`);
+ if(mode==='stetho')return quoi('stetho',sel?'ces deux fils ?':'touche un fil, il est comparé à celui de droite')+(sel?`<div class="row">${btn('gearwire','Écouter','go')}${no}</div>`:`<div class="row">${no}</div>`);
+ if(mode==='thermo')return quoi('thermo',sel?'ce fil ?':'touche un fil chez un coéquipier')+(sel?`<div class="row">${btn('gearwire','Mesurer','go')}${no}</div>`:`<div class="row">${no}</div>`);
+ if(mode==='pile')return quoi('pile','pour qui ?')+`<div class="row">${V.seats.map((s,i)=>g.gear[i]&&g.used[i]?btn('lampe',i===g.you?'Moi':esc(s.name),'go',`data-v="${i}"`):'').join('')}${no}</div>`;
+ if(mode)return quoi(mode)+`<div class="row">${btn('gearnow','Utiliser maintenant','go')}${no}</div>`;
  if(sel){const k=g.racks[sel.r],j=g.armed==='pince'?S.nextLive(k,sel.i):-1,ws=[k.w[sel.i],j>=0?k.w[j]:null].filter(Boolean),ts=ws.map(w=>w.tag),fit=v=>ws.some(({tag:t,th})=>(t==null||t===v||t===(v%2?'impair':'pair'))&&(!th||th===(v<=g.left.length/2?'bas':'haut'))),gr=L().green&&ts.some(t=>t==null||t==='g')&&greens(g)>0,n=nums(g,fit);
   return`<p>${j>=0?'L’un de ces deux fils':'Ce fil'} de ${esc(names(k.p))}, c’est un…</p><div class="row">${n.map(v=>btn('cut',v,'num',`data-v="${v}"`)).join('')}${gr?btn('green','Vert','num gr'):''}${no}</div>${n.length?'':'<small>Tu n’as pas ce numéro : choisis un autre fil.</small>'}`}
- return`<p>À toi ! Touche un fil chez un coéquipier.</p>${g.armed?`<small>${G[g.armed].name} : ${G[g.armed].does}</small>`:''}<div class="row">${g.solo.map(v=>btn('solo',`Couper tes ${g.left[v-1]} derniers ${v}`,'go',`data-v="${v}"`)).join('')}${mienne?tb(my):''}${g.box.map((b,i)=>usable(g,b)?tb(b.g,i):'').join('')}</div>`}
+ return`<p>À toi ! Touche un fil chez un coéquipier.</p>${g.armed?`<small><b>${G[g.armed].name} en main.</b> ${G[g.armed].does}</small>`:''}<div class="row">${g.solo.map(v=>btn('solo',`Couper tes ${g.left[v-1]} derniers ${v}`,'go',`data-v="${v}"`)).join('')}${mienne?tb(my):''}${g.box.map((b,i)=>usable(g,b)?tb(b.g,i):'').join('')}</div>`}
 const colle=t=>t.replace(/ (?=[?!:;»])/g,'\u00a0');   // pas de « ? » seul à la ligne
 const greens=g=>(L().green||0)-g.racks.flatMap(k=>k.w).filter(w=>w.cut&&w.k==='g').length;
 const absent=g=>V.seats.map((s,i)=>s.on||s.sub||(g.phase==='hint'?g.hinted[i]:g.turn!==i)?'':`<div class="row"><small class="grow">${esc(s.name)} est déconnecté.</small>${host()?btn('sub','Remplacer par un robot','',`data-v="${i}"`):''}</div>`).join('');
@@ -359,7 +362,7 @@ function game(){
   return`<${T} class="case${n?'':' ok'} ${st}${b&&usable(g,b)?' moi':''}" ${b?`data-do="cell" data-v="${x}"`:'role="group"'} aria-label="Numéro ${v}, ${n?n+' fils en place':'terminé'}${d?'. '+d:''}" title="${d||(n?n+' fils en place':'Terminé')}"><b>${v}</b><u>${[0,1,2,3].map(k=>`<i class="${k<n?'':'x'}"></i>`).join('')}</u>${b?`<span class="ou">${I(IC[b.g])}${st==='ferme'?`<s>${I(LOCK)}</s>`:''}</span>`:''}${g.reds.includes(v)?`<span class="rd" title="Un fil rouge peut être rangé ici">${I(SPARK)}</span>`:''}</${T}>`}).join('')}</div>`;
  const mate=(p,k)=>{const s=V.seats[p],me=p===g.you,now=g.phase==='play'&&g.turn===p;return`<section class="mate${me?' mine':' m'+(k+1)}${now?' now':''}" aria-label="${me?'Tes fils':'Fils de '+esc(s.name)}"><h3>${face(p,mine(g,p))}${me?'Tes fils':esc(s.name)}${g.gear[p]?`<span class="${g.used[p]?'used':''}" title="${S.GEAR[g.gear[p]].name}${g.used[p]?' (déjà utilisé)':''}">${I(IC[g.gear[p]])}</span>`:''}${now&&!me?'<span class="turn">joue</span>':''}${g.phase==='hint'&&!me?`<em>${g.hinted[p]?'prêt':'choisit son indice…'}</em>`:''}${s.sub?'<em>robot remplaçant</em>':s.on?'':'<em>déconnecté</em>'}${know(g,p)}</h3><div class="mains">${rack(g,p)}</div></section>`};
  const el=performance.now()-evAt,aie=evAt&&el<500&&g.ev?.ok===false;
- const talk=`<div class="talk"><div ${aie?`class="aie" style="--t:-${Math.round(el)}ms"`:''}>${B.svg(mood(g))}</div><div id="last" aria-live="polite"><span class="cri">${colle(cri(g))}</span><span>${colle(evText(g.ev)||l.tip)}</span>${cond?`<small class="cond">${cond}</small>`:''}</div></div>`;
+ const talk=`<div class="talk"><div ${aie?`class="aie" style="--t:-${Math.round(el)}ms"`:''}>${B.svg(mood(g))}</div><div id="last" aria-live="polite">${g.ev?.open?.length?'':`<span class="cri">${colle(cri(g))}</span>`}<span>${colle(evText(g.ev,true)||l.tip)}</span>${(g.ev?.open||[]).map(k=>`<span class="neuf">${I(IC[k])}<span><b>${S.GEAR[k].name} débloqué${k==='pince'||k==='etiquette'||k==='radio'||k==='lampe'||k==='pile'?'e':''}.</b> ${colle(S.GEAR[k].does)}</span></span>`).join('')}${cond?`<small class="cond">${cond}</small>`:''}</div></div>`;
  const why={red:'Le fil rouge a été coupé.',fuse:'Il n’y avait plus de fusible.',moves:'La mèche est arrivée au bout.'}[g.why];
  const end=over?`<section id="end"><div class="troupe">${V.seats.map((s,i)=>(i===Math.ceil(V.seats.length/2)?B.svg(mood(g)):'')+Panda.full(s.look,mine(g,i))).join('')}</div><h2 class="title">${g.phase==='won'?'Sauvés !':'BOUM !'}</h2><div class="card"><div id="last2">${colle(evText(g.ev))}</div><p>${g.phase==='won'?(V.level+1===S.LEVELS.length?'C’était la dernière. Elle vous invite tous au feu d’artifice.':'Elle vous adore. La suivante est moins commode.'):why+' Elle ne vous parle plus.'}</p>${host()?`<div class="row">${g.phase==='won'&&V.level+1<S.LEVELS.length?btn('next','Bombe suivante','go'):btn('again','Rejouer cette bombe','go')}${btn('lobby','Retour au salon')}</div>`:'<p class="dim">L’hôte choisit la suite.</p>'}</div></section>`:'';
  $('app').className='jeu n'+(g.n-1)+(first?' tot':'')+(over?' fini':'');
@@ -375,7 +378,7 @@ function lobby(){
  <h4>Outil de chacun</h4><div class="row seg">${[['pince','Pince double pour tous'],['choix','Chacun choisit'],['aucun','Aucun']].map(([k,n])=>host()||V.opts.perso===k?btn('opt',n,'',`data-r="perso" data-v="${k}" aria-pressed="${V.opts.perso===k}" ${off}`):'').join('')}</div>
  ${V.opts.perso==='choix'?`<p class="dim">Choisis le tien, il sert une fois par bombe.</p><div class="gears">${Object.entries(S.GEAR).filter(([,g])=>g.perso).map(([k,g])=>{const o=V.seats.find(s=>s.gear===k),b=o&&o!==me&&!o.bot;return`<button data-do="pick" data-v="${k}" aria-pressed="${me.gear===k}" ${b?'disabled':''}>${I(IC[k])}<span><b>${g.name}</b><small>${b?'Pris par '+esc(o.name):g.does}</small></span></button>`}).join('')}</div>`:V.opts.perso==='pince'?`<p class="dim">${S.GEAR.pince.does} Une fois par bombe.</p>`:''}
  <h4>Caisse à débloquer</h4><p class="dim">Chaque outil est caché sous un numéro du plateau. Coupez une première paire de ce numéro pour l’ouvrir. Il sert une seule fois, à celui qui le prend.</p>
- <div class="gears petits">${Object.entries(S.GEAR).filter(([k])=>host()||V.opts.box.includes(k)).map(([k,g])=>`<button data-do="opt" data-r="box" data-v="${k}" aria-pressed="${V.opts.box.includes(k)}" title="${g.does}" ${off}>${I(IC[k])}<span><b>${g.name}</b><small>${g.does}</small></span></button>`).join('')||'<p>La caisse est vide.</p>'}</div>
+ <div class="gears petits">${Object.entries(S.GEAR).filter(([k])=>host()||V.opts.box.includes(k)).map(([k,g])=>`<button data-do="opt" data-r="box" data-v="${k}" aria-pressed="${V.opts.box.includes(k)}" title="${g.does}" ${off}>${I(IC[k])}<span><b>${g.name}</b><small>${g.does}</small><small class="bref">${g.bref}</small></span></button>`).join('')||'<p>La caisse est vide.</p>'}</div>
  ${host()?`<div class="row">${btn('opt','Tout mettre','','data-r="box" data-v="tout"')}${btn('opt','Tout enlever','','data-r="box" data-v="rien"')}</div>`:''}</section>
  <section class="card"><h3>${host()?'Choisis la bombe':'Bombe choisie par l’hôte'}</h3><div class="levels">${S.LEVELS.map((x,i)=>host()||i===V.level?`<button data-do="level" data-v="${i}" aria-pressed="${i===V.level}" ${host()?'':'disabled style="opacity:1"'}><i>${i+1}</i><span><b>${x.name}</b>${V.done.includes(i)?' · réussie':''}<small>${x.tip}</small></span></button>`:'').join('')}</div></section></div>
  <div class="stick">${host()?btn('start',n<2?'Il faut au moins 2 joueurs':'Désamorcer « '+l.name+' »','go',n<2?'disabled':''):'<p>L’hôte lance la partie quand tout le monde est prêt.</p>'}</div></div>`}

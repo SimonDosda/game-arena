@@ -21,16 +21,17 @@
 
   // Outils, à utiliser pendant son tour, sans le terminer. perso : peut être l'outil personnel d'un joueur.
   // Les autres (et ceux-là aussi) vont dans la caisse commune : chacun est rangé sous un numéro et se débloque à la première paire coupée.
+  // bref : l'effet en quelques mots, sous le nom ; does : la phrase complète.
   const GEAR = {
-    pince: { perso: true, name: 'Pince double', does: 'Ta prochaine coupe vise deux fils voisins : il suffit que l’un des deux soit le bon.' },
-    gants: { perso: true, name: 'Gants isolants', does: 'Ta prochaine coupe ne risque rien : ni fusible perdu, ni explosion.' },
-    etiquette: { perso: true, name: 'Étiquette', does: 'Montre à tous le numéro d’un de tes fils.' },
-    radio: { perso: true, name: 'Radio', does: 'Choisis un numéro : chacun dit combien il en a encore.' },
-    stetho: { perso: true, name: 'Stéthoscope', does: 'Choisis deux fils voisins : tout le monde sait s’ils sont identiques ou non.' },
-    lampe: { perso: true, name: 'Lampe', does: 'Choisis un joueur : tout le monde sait combien il a de fils rouges.' },
-    thermo: { perso: true, name: 'Thermomètre', does: 'Choisis un fil d’un coéquipier : tout le monde sait s’il est dans la petite ou la grande moitié.' },
-    fusible: { name: 'Fusible de secours', does: 'L’équipe gagne un fusible.' },
-    pile: { name: 'Pile neuve', does: 'Un joueur peut réutiliser son outil personnel.' }
+    pince: { perso: true, name: 'Pince double', bref: '2 fils au lieu d’un', does: 'Vise deux fils voisins d’un coup : il suffit que l’un des deux ait le bon numéro.' },
+    gants: { perso: true, name: 'Gants isolants', bref: 'coupe sans risque', does: 'Protège ta prochaine coupe : si elle est ratée, ni fusible perdu, ni explosion.' },
+    etiquette: { perso: true, name: 'Étiquette', bref: 'montre un de tes fils', does: 'Montre à tous le numéro d’un de tes fils.' },
+    radio: { perso: true, name: 'Radio', bref: 'qui a ce numéro ?', does: 'Choisis un numéro : chacun dit combien il en a encore.' },
+    stetho: { perso: true, name: 'Stéthoscope', bref: 'pareils ou pas ?', does: 'Dit à tous si deux fils voisins sont pareils ou différents.' },
+    lampe: { perso: true, name: 'Lampe', bref: 'combien de rouges ?', does: 'Dit à tous combien de fils rouges a un joueur.' },
+    thermo: { perso: true, name: 'Thermomètre', bref: '1 à 6, ou 7 à 12 ?', does: 'Dit à tous si un fil caché est entre 1 et 6, ou entre 7 et 12. Il peut quand même être rouge.' },
+    fusible: { name: 'Fusible de secours', bref: 'un raté de plus permis', does: 'Un fusible de plus : l’équipe a le droit de rater une fois de plus.' },
+    pile: { name: 'Pile neuve', bref: 'recharge un outil', does: 'Recharge l’outil personnel d’un joueur : il peut resservir une fois.' }
   };
 
   function rnd(s) { // mulberry32
