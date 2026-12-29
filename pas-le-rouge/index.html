@@ -168,10 +168,33 @@ dialog{border:4px solid var(--k);border-radius:24px;background:#fff;color:var(--
 @media(min-width:700px) and (min-height:560px){#net:not([hidden])~#app.jeu{min-height:calc(100dvh - 42px)}}
 /* Fin de partie : le bilan d'abord, la page défile */
 @media(min-width:700px) and (min-height:560px){#app.jeu.fini{grid-template-rows:none;align-content:start}#app.jeu.fini>*{grid-row:auto}#app.jeu.fini>.mate{grid-column:1/-1}.jeu.fini{--h:72px}}
+/* Transition de fin : la bombe vole au centre, puis explose ou se détend */
+#fin{position:fixed;inset:0;z-index:20;overflow:hidden;cursor:pointer}#fin>*{position:absolute}.vol .tete-bombe .bombe{visibility:hidden}
+#fin .vole{left:50%;top:50%;height:var(--h);width:calc(var(--h)*.8587);margin:calc(var(--h)/-2) 0 0 calc(var(--h)*-.4293);animation:vole .6s cubic-bezier(.3,1.3,.5,1) both}#fin .vole .bombe{width:100%;height:100%}
+#fin.gagne .vole{top:32%}
+@keyframes vole{from{transform:translate(var(--x),var(--y)) scale(var(--s))}}
+.nuit{inset:0;background:radial-gradient(circle,#5a2a55e6,#2a1a3ef5 70%);animation:parait .5s both}@keyframes parait{from{opacity:0}}
+.gonfle{height:100%;transform-origin:50% 60%;animation:gonfle .9s .5s ease-in both}@keyframes gonfle{20%{transform:scale(1.12,1.060)}32%{transform:scale(1.030)}52%{transform:scale(1.24,1.16)}64%{transform:scale(1.12)}84%{transform:scale(1.4,1.32)}91%{transform:scale(1.32)}100%{transform:scale(1.75)}}
+.eclat{left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;animation:eclat .5s 1.35s cubic-bezier(.15,.9,.3,1) both}.eclat svg{width:100%;height:100%}@keyframes eclat{from{transform:scale(0) rotate(-25deg)}}
+.flash{inset:0;background:#fff;opacity:0;animation:flash .45s 1.32s ease-out}@keyframes flash{0%,25%{opacity:1}}
+#fin .mot{left:0;right:0;top:50%;height:0;display:grid;place-items:center}#fin .mot .title{font-size:clamp(72px,21vmin,220px);white-space:nowrap}
+.perdu .mot{animation:slam .75s 1.4s cubic-bezier(.2,1.2,.4,1) both}@keyframes slam{0%{transform:scale(0)}35%{transform:scale(1.25) rotate(4deg)}50%{transform:scale(.96) rotate(-3deg)}62%{transform:translate(-9px,5px) rotate(2deg)}74%{transform:translate(8px,-5px) rotate(-1deg)}86%{transform:translate(-4px,2px)}100%{transform:none}}
+.nuage{left:50%;top:50%;width:46vmax;height:46vmax;margin:-23vmax 0 0 -23vmax;border-radius:50%;background:#fff4d6;border:6px solid #2a1a3e;opacity:0}
+.sort .nuage{animation:nuage .7s ease-out both}@keyframes nuage{0%{opacity:1;transform:rotate(var(--a)) translateY(-6vmax) scale(calc(var(--g)*.7))}55%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(-75vmax) scale(var(--g))}}
+.perdu.sort>:not(.nuage){visibility:hidden}#fin.sort{pointer-events:none}
+.rayons{left:50%;top:32%;width:300vmax;height:300vmax;margin:-150vmax 0 0 -150vmax;border-radius:50%;background:repeating-conic-gradient(#19a7a8 0 12deg,#2dbdbd 12deg 24deg);animation:iris .55s ease-out both,tourne 24s linear infinite}@keyframes iris{from{clip-path:circle(0)}to{clip-path:circle(50%)}}@keyframes tourne{to{transform:rotate(1turn)}}
+.pose{height:100%;transform-origin:50% 100%;animation:pose .7s .5s ease-out both}@keyframes pose{0%{transform:none}25%{transform:scale(1.2,.78)}55%{transform:translateY(-9%) scale(.92,1.12)}80%{transform:scale(1.080,.93)}100%{transform:none}}
+.etoiles{left:50%;top:32%}.etoiles i{position:absolute;width:0;height:0;transform:rotate(var(--a));}.etoiles svg{position:absolute;width:clamp(34px,7vmin,70px);height:auto;margin:-20px;animation:etoile 1.100s .65s cubic-bezier(.1,.8,.3,1) both}@keyframes etoile{0%{transform:translateY(0) scale(.2)}70%{opacity:1}100%{transform:translateY(calc(var(--h)*-1.150)) rotate(200deg) scale(1);opacity:0}}
+#fin.gagne .mot{top:calc(32% + var(--h)*.6);z-index:1;animation:surgit .6s .75s cubic-bezier(.3,1.7,.5,1) both}@keyframes surgit{from{transform:scale(0) rotate(-20deg)}}#fin.gagne .title{font-size:clamp(58px,15vmin,150px)}
+.sauts{left:0;right:0;bottom:-4vh;display:flex;justify-content:center;gap:1vw}.sauts>div{width:min(19vw,20vh);animation:monte .55s calc(1s + var(--i)*.11s) cubic-bezier(.3,1.6,.5,1) both}.sauts .panda{width:100%;height:auto}@keyframes monte{from{transform:translateY(120%)}}
+.gagne.sort{animation:ferme .6s ease-in both}@keyframes ferme{from{clip-path:circle(75vmax at 50% 32%)}to{clip-path:circle(0 at 50% 32%)}}
+/* L'écran de fin arrive par morceaux */
+.arrivee #end .troupe>*{animation:arrive .5s .25s cubic-bezier(.3,1.5,.5,1) backwards}.arrivee #end h2{animation:surgit .5s .4s cubic-bezier(.3,1.6,.5,1) backwards}.arrivee #end .card{animation:arrive .5s .6s cubic-bezier(.3,1.3,.5,1) backwards}.arrivee .fini>.plateau,.arrivee .fini>.mate{animation:arrive .5s .8s ease-out backwards}@keyframes arrive{from{opacity:0;transform:translateY(50px) scale(.8)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="net" role="status" hidden></div>
 <canvas id="fx" hidden></canvas>
+<div id="fin" aria-hidden="true" hidden></div>
 <main id="app"></main>
 <div id="toast" role="alert" hidden></div>
 <dialog id="dlg"></dialog>
@@ -179,7 +202,7 @@ dialog{border:4px solid var(--k);border-radius:24px;background:#fff;color:var(--
 <script>
 {
 const S=Sim,R=Room,B=Bombe,$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const VERSION='5.1';
+const VERSION='5.2';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');   // les prénoms viennent du réseau
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('pas-le-rouge-'+k));v===null?localStorage.removeItem('pas-le-rouge-'+k):localStorage.setItem('pas-le-rouge-'+k,JSON.stringify(v))}catch{return null}};
 const tab=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem('pas-le-rouge-'+k);v===null?sessionStorage.removeItem('pas-le-rouge-'+k):sessionStorage.setItem('pas-le-rouge-'+k,v)}catch{return null}};
@@ -213,7 +236,7 @@ function note(f,at,d,type='triangle',vol=.12,to=f){if(!ac||mute)return;const t=a
 const SND={ok(){note(1500,0,.05,'square',.05,500);note(660,.08,.15);note(990,.18,.25)},no(){note(220,0,.35,'sawtooth',.08,90)},turn(){note(784,.25,.12);note(1047,.4,.2)},tool(){note(520,0,.1);note(700,.1,.12)},win(){[523,659,784,1047].forEach((f,i)=>note(f,i*.14,.5))},lost(){note(140,0,1.2,'sawtooth',.18,28);for(let i=0;i<9;i++)note(300+i*160,.2+i*.13,.12,'square',.04,80)}};
 
 /* ---------- État de l'appareil ---------- */
-let room=null,link=null,token=null,V=null,conns=new Map(),status='',err='',busy='',sel=null,mode=null,via=null,seen=0,evAt=0,wasTurn=false,botT=0,openT=0,toastT=0,offers=null,fullT=0,shown=null,where='';
+let room=null,link=null,token=null,V=null,conns=new Map(),status='',err='',busy='',sel=null,mode=null,via=null,seen=0,evAt=0,wasTurn=false,botT=0,openT=0,toastT=0,offers=null,fullT=0,shown=null,where='',suspens=false;
 const host=()=>!!room,names=i=>V.seats[i].name,L=()=>S.LEVELS[V.level];
 
 // Un jeton par onglet : il permet de retrouver sa place après une coupure ou un rechargement
@@ -274,7 +297,7 @@ function joinRoom(code){
 /* ---------- Commun ---------- */
 const here=c=>history.replaceState(null,'',location.pathname+location.search+(c?'#'+c:''));
 function quit(silent){Visio.stop();clearTimeout(botT);clearTimeout(fullT);if(host()){if(!silent){for(const c of conns.keys())c.send({t:'end',why:'L’hôte a fermé le salon.'});store('salon',null)}}else if(!silent)link?.send({t:'bye'});
- link?.close();link=null;room=null;V=null;offers=null;conns=new Map();status=busy='';sel=mode=null;lock?.release?.();tab('hote',null);here(null);fxStop();$('dlg').close();render()}
+ link?.close();link=null;room=null;V=null;offers=null;conns=new Map();status=busy='';sel=mode=null;lock?.release?.();tab('hote',null);here(null);finStop();fxStop();$('dlg').close();render()}
 function send(a){sel=mode=null;if(host()){const e=R.act(room,0,a);if(e){toast(e);render()}else push()}else if(!link?.send({t:'act',a})){toast('Pas de connexion pour l’instant.');render()}else render()}
 function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,m.length>60?5500:3200)}
 function got(v,vis){
@@ -283,8 +306,8 @@ function got(v,vis){
  if(g){const e=g.ev;if(first){seen=e?.id||0;evAt=0;shown=null;sel=mode=null}
   if(e&&e.id!==seen){seen=e.id;evAt=performance.now();if(g.phase!=='lost'&&g.phase!=='won')e.t==='gear'||e.t==='hint'?SND.tool():e.ok===false?SND.no():SND.ok();if(sel&&g.racks[sel.r]?.w[sel.i]?.cut)sel=null}
   const over=g.phase==='won'||g.phase==='lost',turn=g.phase==='play'&&g.turn===g.you;if(turn&&!wasTurn){SND.turn();try{navigator.vibrate?.(60)}catch{}}wasTurn=turn;if(!turn&&g.phase!=='hint')sel=mode=null;
-  if(over&&shown!==g.phase){shown=g.phase;const w=g.phase==='won';w?SND.win():SND.lost();fxStart(w)}if(!over)fxStop()
- }else{wasTurn=false;shown=null;fxStop()}
+  if(over&&shown!==g.phase){shown=g.phase;const w=g.phase==='won';if(first||calm||document.hidden){finStop();w?SND.win():SND.lost();fxStart(w)}else finStart(w)}if(!over){finStop();fxStop()}
+ }else{wasTurn=false;shown=null;finStop();fxStop()}
  awake();render()}
 // Un écran qui s'éteint coupe la liaison : on le garde allumé tant qu'on est dans un salon
 let lock=null;async function awake(){if(!V||document.hidden||lock)return;try{lock='…';lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null);if(!V)lock.release()}catch{lock=null}}
@@ -335,6 +358,7 @@ const nums=(g,f)=>[...new Set(g.racks.filter(k=>k.p===g.you).flatMap(k=>k.w).fil
 
 function panel(g){
  const G=S.GEAR,my=g.gear[g.you],mienne=!g.used[g.you]&&!(g.armed&&(my==='gants'||my==='pince')),no=btn('cancel','Annuler','link'),quoi=(k,faire)=>`<p class="quoi">${I(IC[k])}<span>${G[k].name}${faire?' : '+colle(faire):''}</span></p><small>${colle(G[k].does)}</small>`;
+ if(g.phase==='won'||g.phase==='lost')return`<p>${g.phase==='won'?'Tout est coupé…':'Oh oh…'}</p>`;
  if(g.phase==='hint'){
   if(g.hinted[g.you]){const w=g.hinted.map((h,i)=>h?'':esc(names(i))).filter(Boolean);return`<p>Indice donné. On attend ${w.join(', ')}.</p>`+absent(g)}
   return sel?`<p>Montrer ce fil à tout le monde ?</p><div class="row">${btn('hint','Montrer ce '+g.racks[sel.r].w[sel.i].v,'go')}${no}</div>`:`<p>Choisis un de tes fils à montrer aux autres.</p><small>C’est ton seul indice gratuit${L().blur?'. L’étiquette dira juste pair ou impair':''}. Un numéro que tu as en double est souvent un bon choix.</small>`}
@@ -353,16 +377,16 @@ const greens=g=>(L().green||0)-g.racks.flatMap(k=>k.w).filter(w=>w.cut&&w.k==='g
 const absent=g=>V.seats.map((s,i)=>s.on||s.sub||(g.phase==='hint'?g.hinted[i]:g.turn!==i)?'':`<div class="row"><small class="grow">${esc(s.name)} est déconnecté.</small>${host()?btn('sub','Remplacer par un robot','',`data-v="${i}"`):''}</div>`).join('');
 
 function game(){
- const g=V.g,l=L(),over=g.phase==='won'||g.phase==='lost',order=Array.from({length:g.n-1},(_,k)=>(g.you+1+k)%g.n),first=g.phase==='hint'&&!g.hinted[g.you]||mode==='etiquette'; // ses fils en haut quand il faut les toucher
+ const g=V.g,l=L(),over=!suspens&&(g.phase==='won'||g.phase==='lost'),gm=suspens?{...g,phase:'play',fuse:g.phase==='lost'?0:g.fuse}:g,order=Array.from({length:g.n-1},(_,k)=>(g.you+1+k)%g.n),first=g.phase==='hint'&&!g.hinted[g.you]||mode==='etiquette'; // ses fils en haut quand il faut les toucher
  const el=performance.now()-evAt,aie=evAt&&el<500&&g.ev?.ok===false;
  const cond=[l.red?(l.red[0]===l.red[1]?`${l.red[0]} fil${l.red[0]>1?'s':''} rouge${l.red[0]>1?'s':''}, rangé${l.red[0]>1?'s':''} à l’étoile`:`${l.red[0]} fil${l.red[0]>1?'s':''} rouge${l.red[0]>1?'s':''} parmi les ${l.red[1]} étoiles`):'',greens(g)>0?`${greens(g)} vert${greens(g)>1?'s':''} à trouver`:''].filter(Boolean).join(' · ');
  const top=`<div class="top jeu"><h2><span class="court">Bombe </span>${V.level+1}<span class="long">. ${l.name}</span>${cond?`<small class="cond">${cond}</small>`:''}</h2>${g.moves!=null?`<span class="stat${g.moves<4?' low':''}" title="Tours avant la fin de la mèche"><small>Tour${g.moves>1?'s':''}</small><span><b>${g.moves}</b></span></span>`:''}<span class="outils">${avBtns()}${btn('menu',I('<path stroke="#2a1a3e" stroke-width="3.200" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>'),'av','aria-label="Menu" title="Menu"')}</span></div>`;
  const board=`<div class="cases">${g.left.map((n,i)=>{const v=i+1,x=g.box.findIndex(b=>b.v===v),b=g.box[x],st=!b?'':b.used?'fini':b.open?'pret':'ferme',d=b?`${S.GEAR[b.g].name}, ${b.used?'déjà utilisé':b.open?'à utiliser':'à débloquer'}`:'',T=b?'button':'div';
   return`<${T} class="case${n?'':' ok'} ${st}${b&&usable(g,b)?' moi':''}" ${b?`data-do="cell" data-v="${x}"`:'role="group"'} aria-label="Numéro ${v}, ${n?n+' fils en place':'terminé'}${d?'. '+d:''}" title="${d||(n?n+' fils en place':'Terminé')}"><b>${v}</b><u>${[0,1,2,3].map(k=>`<i class="${k<n?'':'x'}"></i>`).join('')}</u>${b?`<span class="ou">${I(IC[b.g])}${st==='ferme'?`<s>${I(LOCK)}</s>`:''}</span>`:''}${g.reds.includes(v)?`<span class="rd" title="Un fil rouge peut être rangé ici">${I(SPARK)}</span>`:''}</${T}>`}).join('')}</div>`;
- const mate=(p,k)=>{const s=V.seats[p],me=p===g.you,now=g.phase==='play'&&g.turn===p;return`<section class="mate${me?' mine':' m'+(k+1)}${now?' now':''}" aria-label="${me?'Tes fils':'Fils de '+esc(s.name)}"><h3>${face(p,mine(g,p))}${me?'Tes fils':esc(s.name)}${g.gear[p]?`<span class="${g.used[p]?'used':''}" title="${S.GEAR[g.gear[p]].name}${g.used[p]?' (déjà utilisé)':''}">${I(IC[g.gear[p]])}</span>`:''}${now&&!me?'<span class="turn">joue</span>':''}${g.phase==='hint'&&!me?`<em>${g.hinted[p]?'prêt':'choisit son indice…'}</em>`:''}${s.sub?'<em>robot remplaçant</em>':s.on?'':'<em>déconnecté</em>'}${know(g,p)}</h3><div class="mains">${rack(g,p)}</div></section>`};
- const talk=`<div class="talk"><div class="tete-bombe"><button data-do="vies" class="stat vies${g.fuse===1&&!over?' low':''}${aie&&!g.ev.safe?' bad':''}" ${aie?`style="--t:-${Math.round(el)}ms"`:''} aria-label="Fusibles restants : ${g.fuse}" title="Vos vies : une erreur grille un fusible"><small><span class="long">Fusibles : </span>${g.fuse>1?g.fuse+' vies':'dernière vie'}</small><span>${g.fuse>6?`<b>${g.fuse}</b>${FUSIBLE(true)}`:Array.from({length:Math.max(g.n,g.fuse)},(_,i)=>FUSIBLE(i<g.fuse)).join('')}</span></button><div ${aie?`class="aie" style="--t:-${Math.round(el)}ms"`:''}>${B.svg(mood(g))}</div></div><div id="last" aria-live="polite">${g.ev?.open?.length?'':`<span class="cri">${colle(cri(g))}</span>`}<span>${colle(evText(g.ev,true)||l.tip)}</span>${(g.ev?.open||[]).map(k=>`<span class="neuf">${I(IC[k])}<span><b>${S.GEAR[k].name} débloqué${k==='pince'||k==='etiquette'||k==='radio'||k==='lampe'||k==='pile'?'e':''}.</b> ${colle(S.GEAR[k].does)}</span></span>`).join('')}${cond?`<small class="cond">${cond}</small>`:''}</div></div>`;
+ const mate=(p,k)=>{const s=V.seats[p],me=p===g.you,now=g.phase==='play'&&g.turn===p;return`<section class="mate${me?' mine':' m'+(k+1)}${now?' now':''}" aria-label="${me?'Tes fils':'Fils de '+esc(s.name)}"><h3>${face(p,mine(gm,p))}${me?'Tes fils':esc(s.name)}${g.gear[p]?`<span class="${g.used[p]?'used':''}" title="${S.GEAR[g.gear[p]].name}${g.used[p]?' (déjà utilisé)':''}">${I(IC[g.gear[p]])}</span>`:''}${now&&!me?'<span class="turn">joue</span>':''}${g.phase==='hint'&&!me?`<em>${g.hinted[p]?'prêt':'choisit son indice…'}</em>`:''}${s.sub?'<em>robot remplaçant</em>':s.on?'':'<em>déconnecté</em>'}${know(g,p)}</h3><div class="mains">${rack(g,p)}</div></section>`};
+ const talk=`<div class="talk"><div class="tete-bombe"><button data-do="vies" class="stat vies${g.fuse===1&&!over?' low':''}${aie&&!g.ev.safe?' bad':''}" ${aie?`style="--t:-${Math.round(el)}ms"`:''} aria-label="Fusibles restants : ${g.fuse}" title="Vos vies : une erreur grille un fusible"><small><span class="long">Fusibles : </span>${g.fuse>1?g.fuse+' vies':g.fuse?'dernière vie':'plus de vie'}</small><span>${g.fuse>6?`<b>${g.fuse}</b>${FUSIBLE(true)}`:Array.from({length:Math.max(g.n,g.fuse)},(_,i)=>FUSIBLE(i<g.fuse)).join('')}</span></button><div ${aie?`class="aie" style="--t:-${Math.round(el)}ms"`:''}>${B.svg(mood(gm))}</div></div><div id="last" aria-live="polite">${g.ev?.open?.length?'':`<span class="cri">${colle(cri(g))}</span>`}<span>${colle(evText(g.ev,true)||l.tip)}</span>${(g.ev?.open||[]).map(k=>`<span class="neuf">${I(IC[k])}<span><b>${S.GEAR[k].name} débloqué${k==='pince'||k==='etiquette'||k==='radio'||k==='lampe'||k==='pile'?'e':''}.</b> ${colle(S.GEAR[k].does)}</span></span>`).join('')}${cond?`<small class="cond">${cond}</small>`:''}</div></div>`;
  const why={red:'Le fil rouge a été coupé.',fuse:'Le dernier fusible a grillé.',moves:'La mèche est arrivée au bout.'}[g.why];
- const end=over?`<section id="end"><div class="troupe">${V.seats.map((s,i)=>(i===Math.ceil(V.seats.length/2)?B.svg(mood(g)):'')+Panda.full(s.look,mine(g,i))).join('')}</div><h2 class="title">${g.phase==='won'?'Sauvés !':'BOUM !'}</h2><div class="card"><div id="last2">${colle(evText(g.ev))}</div><p>${g.phase==='won'?(V.level+1===S.LEVELS.length?'C’était la dernière. Elle vous invite tous au feu d’artifice.':'Elle vous adore. La suivante est moins commode.'):why+' Elle ne vous parle plus.'}</p>${host()?`<div class="row">${g.phase==='won'&&V.level+1<S.LEVELS.length?btn('next','Bombe suivante','go'):btn('again','Rejouer cette bombe','go')}${btn('lobby','Retour au salon')}</div>`:'<p class="dim">L’hôte choisit la suite.</p>'}</div></section>`:'';
+ const end=over?`<section id="end"><div class="troupe">${V.seats.map((s,i)=>(i===Math.ceil(V.seats.length/2)?B.svg(mood(gm)):'')+Panda.full(s.look,mine(gm,i))).join('')}</div><h2 class="title">${g.phase==='won'?'Sauvés !':'BOUM !'}</h2><div class="card"><div id="last2">${colle(evText(g.ev))}</div><p>${g.phase==='won'?(V.level+1===S.LEVELS.length?'C’était la dernière. Elle vous invite tous au feu d’artifice.':'Elle vous adore. La suivante est moins commode.'):why+' Elle ne vous parle plus.'}</p>${host()?`<div class="row">${g.phase==='won'&&V.level+1<S.LEVELS.length?btn('next','Bombe suivante','go'):btn('again','Rejouer cette bombe','go')}${btn('lobby','Retour au salon')}</div>`:'<p class="dim">L’hôte choisit la suite.</p>'}</div></section>`:'';
  $('app').className='jeu n'+(g.n-1)+(first?' tot':'')+(over?' fini':'');
  return top+end+`${over?'':talk}<section class="plateau" aria-label="Plateau">${board}</section>${order.map(mate).join('')}${mate(g.you)}${over?'':`<div id="panel">${panel(g)}</div>`}`}
 
@@ -396,7 +420,7 @@ function render(){
  const a=document.activeElement,key=a?.dataset?.do?`[data-do="${a.dataset.do}"]`+['r','i','v'].map(k=>a.dataset[k]!=null?`[data-${k}="${a.dataset[k]}"]`:'').join(''):null,f=V||a?.id!=='name'&&a?.id!=='code'?null:{id:a.id,name:$('name').value,code:$('code').value};
  $('app').className=V?'salon':'';$('app').innerHTML=!V?home():V.phase==='lobby'?lobby():game();
  if(f&&$(f.id)){$('name').value=f.name;$('code').value=f.code;$(f.id).focus()}else if(key)$('app').querySelector(key)?.focus({preventScroll:true});
- const w=!V?'accueil':V.phase==='lobby'?'salon':['won','lost'].includes(V.g.phase)?'fin':mode==='etiquette'?'etiquette':V.g.phase==='hint'?'indice':'jeu';if(w!==where){if(!(where==='etiquette'&&w==='jeu'))scrollTo(0,0);where=w}
+ const w=!V?'accueil':V.phase==='lobby'?'salon':!suspens&&['won','lost'].includes(V.g.phase)?'fin':mode==='etiquette'?'etiquette':V.g.phase==='hint'?'indice':'jeu';if(w!==where){if(!(where==='etiquette'&&w==='jeu'))scrollTo(0,0);where=w}
  Visio.paint();$('net').hidden=!status;$('net').textContent=status}
 
 const RULES=`<h2>Comment on joue</h2><p>Vous êtes une équipe. Coupez tous les fils numérotés et la bombe est désamorcée.</p>
@@ -448,6 +472,27 @@ function fxStart(win){const id=++fxRun,c=$('fx'),x=c.getContext('2d');if(calm)re
  const f=t=>{if(id!==fxRun)return;const dt=Math.min(.05,(t-last)/1000),age=(t-t0)/1000;last=t;if(age<(win?6:2.6)&&age>nx){boom(W*(.12+Math.random()*.76),H*(win?.1+Math.random()*.4:.2+Math.random()*.7),260*D);nx=age+(win?.45:.09)}
   x.clearRect(0,0,W,H);ps=ps.filter(p=>p.l>0);for(const p of ps){p.l-=dt*.75;p.u*=1-dt*1.2;p.v=p.v*(1-dt*1.2)+90*D*dt;p.x+=p.u*dt;p.y+=p.v*dt;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.k;x.beginPath();x.arc(p.x,p.y,4.500*D*Math.max(.3,p.l),0,7);x.fill()}
   if(ps.length||age<3)requestAnimationFrame(f);else fxStop()};requestAnimationFrame(f)}
+
+/* ---------- Transition de fin ----------
+   Le plateau reste d'abord affiché avec la dernière coupe (suspens), puis la bombe vole au centre. L'écran de fin est posé dessous quand la scène couvre tout. Un toucher abrège. */
+let finT=[];
+const later=(ms,f)=>finT.push(setTimeout(f,ms));
+function finStop(){finT.forEach(clearTimeout);finT=[];suspens=false;const d=$('fin');d.hidden=true;d.className=d.innerHTML='';d.onclick=null;document.body.classList.remove('vol','arrivee')}
+function finStart(win){
+ finStop();fxStop();suspens=true;win?SND.ok():SND.no();const d=$('fin');
+ const out=()=>{if(!suspens)return;finT.forEach(clearTimeout);finT=[];suspens=false;d.onclick=null;document.body.classList.remove('vol');document.body.classList.add('arrivee');render();fxStart(win);d.classList.add('sort');later(700,()=>{d.hidden=true;d.innerHTML=''});later(1600,()=>document.body.classList.remove('arrivee'))};
+ later(win?800:1000,()=>{
+  // La bombe part de sa place sur le plateau
+  const r=document.querySelector('.tete-bombe .bombe')?.getBoundingClientRect(),W=innerWidth,H=innerHeight,h=Math.min(H*(win?.37:.42),W*.62*368/316),cy=H*(win?.32:.5),y=r?Math.max(-r.height,Math.min(H,r.top+r.height/2)):0;
+  d.style.cssText=`--h:${h}px;--x:${r?r.left+r.width/2-W/2:0}px;--y:${y-cy}px;--s:${r?r.height/h:.3}`;
+  d.className=win?'gagne':'perdu';document.body.classList.add('vol');
+  const pics=(n,a,b,c)=>`<path fill="${c}" stroke="#2a1a3e" stroke-width="3" stroke-linejoin="round" d="M${Array.from({length:n*2},(_,i)=>{const t=i*Math.PI/n,q=i%2?b:a*(.86+.14*Math.cos(i*2.4));return(q*Math.sin(t)).toFixed(1)+' '+(-q*Math.cos(t)).toFixed(1)}).join('L')}z"/>`;
+  d.innerHTML=win?`<div class="rayons"></div><div class="vole"><div class="pose">${B.svg('ouf')}</div></div><div class="etoiles">${Array.from({length:12},(_,i)=>`<i style="--a:${i*30}deg;--c:${['#ffe066','#fff','#ff7ab0'][i%3]}">${I(`<path fill="${['#ffe066','#fff','#ff7ab0'][i%3]}" stroke="#2a1a3e" stroke-width="1.600" stroke-linejoin="round" d="m12 1.500 3 7 7.500.700-5.700 5 1.700 7.300L12 17.700l-6.500 3.800 1.700-7.300-5.700-5 7.500-.700z"/>`)}</i>`).join('')}</div><div class="mot"><p class="title">Sauvés !</p></div><div class="sauts">${V.seats.map((s,i)=>`<div style="--i:${i}">${Panda.full(s.look,'joie')}</div>`).join('')}</div>`
+   :`<div class="nuit"></div><div class="vole"><div class="gonfle">${B.svg('panique')}</div></div><div class="eclat"><svg viewBox="-100 -100 200 200">${pics(16,98,66,'#e8352b')}${pics(14,76,50,'#ff9d2e')}${pics(12,56,36,'#ffe066')}</svg></div><div class="mot"><p class="title">BOUM !</p></div><div class="flash"></div>${Array.from({length:10},(_,i)=>`<b class="nuage" style="--a:${i*36+8}deg;--g:${1+i%3*.35}"></b>`).join('')}`;
+  d.hidden=false;d.onclick=out;
+  if(win){later(650,SND.win);later(2900,out)}
+  else{[0,.28,.52,.72,.88,1,1.1,1.18].forEach((t,i)=>note(500+i*70,.1+t,.06,'square',.05));later(1350,()=>{SND.lost();try{navigator.vibrate?.([80,40,220])}catch{}});later(2500,out)}
+ })}
 
 /* ---------- Démarrage ---------- */
 window.game={get V(){return V},get room(){return room},S};
