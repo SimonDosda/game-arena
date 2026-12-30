@@ -31,11 +31,12 @@
     if (k === 'perso' && PERSO.includes(v)) o.perso = v;
     if (k === 'box') o.box = v === 'tout' ? ALL.slice() : v === 'rien' ? [] : ALL.filter(g => o.box.includes(g) !== (g === v));
   }
-  // Un salon enregistré peut dater d'une version où il y avait d'autres outils : on les retire
+  // Un salon enregistré peut dater d'une version où il y avait d'autres outils, ou des fils verts : on les retire
   function clear(r) {
     const ok = g => !g || !!S.GEAR[g], s = r.s; r.opts.box = r.opts.box.filter(ok);
     r.seats.forEach(p => { if (!ok(p.gear)) { p.gear = null; p.gear = freeGear(r) } });
     if (s) { s.box = s.box.filter(b => ok(b.g)); s.gear.forEach((g, i) => { if (!ok(g)) { s.gear[i] = null; s.used[i] = true } }); const old = e => e && (!ok(e.g) || e.open?.some(g => !ok(g))); s.log = s.log.filter(e => !old(e)); if (old(s.ev)) s.ev = s.log[s.log.length - 1] || null }
+    if (s?.racks.some(k => k.w.some(w => w.k === 'g'))) { s.racks.forEach(k => { k.w = k.w.filter(w => w.k !== 'g'); k.links = [] }); s.log = []; s.ev = null } // les rangs ont bougé
     return r;
   }
   const toolOf = (r, s) => r.opts.perso === 'choix' ? s.gear : r.opts.perso === 'pince' ? 'pince' : null;

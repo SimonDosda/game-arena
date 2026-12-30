@@ -4,19 +4,19 @@
   const COPIES = 4, MINP = 4, MAXP = 5; // le salon demande MINP places prises (robots compris) ; le moteur, lui, accepte dès 2
 
   // Une bombe : n = fils numérotés de 1 à n (4 de chaque), red = [fils rouges posés, emplacements possibles],
-  // green = fils verts, moves = tours de marge (voir movesFor),
+  // moves = tours de marge (voir movesFor),
   // dark = pas d'indice au départ, blur = les étiquettes ne disent que pair ou impair.
   const LEVELS = [
     { name: 'Le pétard mouillé', n: 12, red: [1, 1], tip: 'Un seul fil rouge, et on sait où il est rangé.' },
-    { name: 'Le serpentin', n: 12, red: [1, 2], green: 1, tip: 'Un fil rouge pour deux emplacements, et un fil vert qui rend un fusible.' },
-    { name: 'La chandelle romaine', n: 12, red: [2, 2], green: 1, tip: 'Deux fils rouges, à des endroits connus.' },
-    { name: 'Le soleil tournant', n: 12, red: [2, 3], green: 2, tip: 'Deux fils rouges pour trois emplacements.' },
-    { name: 'La nuit noire', n: 12, red: [2, 3], green: 1, dark: true, tip: 'Personne ne donne d’indice au départ.' },
-    { name: 'La fontaine d’argent', n: 12, red: [3, 3], green: 2, tip: 'Trois fils rouges, à des endroits connus.' },
-    { name: 'La mèche courte', n: 12, red: [2, 3], green: 1, moves: 2, tip: 'Le nombre de tours est compté.' },
-    { name: 'L’encre qui bave', n: 12, red: [2, 3], green: 1, blur: true, tip: 'Les étiquettes disent seulement « pair » ou « impair ».' },
-    { name: 'Le chrysanthème', n: 12, red: [3, 5], green: 2, tip: 'Trois fils rouges pour cinq emplacements.' },
-    { name: 'Le bouquet final', n: 12, red: [4, 6], green: 3, moves: 4, tip: 'Quatre fils rouges, six emplacements, et les tours sont comptés.' }
+    { name: 'Le serpentin', n: 12, red: [1, 2], tip: 'Un fil rouge pour deux emplacements.' },
+    { name: 'La chandelle romaine', n: 12, red: [2, 2], tip: 'Deux fils rouges, à des endroits connus.' },
+    { name: 'Le soleil tournant', n: 12, red: [2, 3], tip: 'Deux fils rouges pour trois emplacements.' },
+    { name: 'La nuit noire', n: 12, red: [2, 3], dark: true, tip: 'Personne ne donne d’indice au départ.' },
+    { name: 'La fontaine d’argent', n: 12, red: [3, 3], tip: 'Trois fils rouges, à des endroits connus.' },
+    { name: 'La mèche courte', n: 12, red: [2, 3], moves: 2, tip: 'Le nombre de tours est compté.' },
+    { name: 'L’encre qui bave', n: 12, red: [2, 3], blur: true, tip: 'Les étiquettes disent seulement « pair » ou « impair ».' },
+    { name: 'Le chrysanthème', n: 12, red: [3, 5], tip: 'Trois fils rouges pour cinq emplacements.' },
+    { name: 'Le bouquet final', n: 12, red: [4, 6], moves: 4, tip: 'Quatre fils rouges, six emplacements, et les tours sont comptés.' }
   ];
 
   // Outils, à utiliser pendant son tour, sans le terminer. perso : peut être l'outil personnel d'un joueur.
@@ -27,7 +27,7 @@
     gants: { perso: true, name: 'Gants isolants', bref: 'coupe sans risque', does: 'Protège ta prochaine coupe : si elle est ratée, ni fusible grillé, ni explosion.' },
     etiquette: { perso: true, name: 'Étiquette', bref: 'montre un de tes fils', does: 'Montre à tous le numéro d’un de tes fils.' },
     radio: { perso: true, name: 'Radio', bref: 'qui a ce numéro ?', does: 'Choisis un numéro : chacun dit combien il en a encore.' },
-    stetho: { perso: true, name: 'Stéthoscope', bref: 'pareils ou pas ?', does: 'Dit à tous si deux fils voisins sont pareils ou différents.' },
+    stetho: { perso: true, name: 'Stéthoscope', bref: 'pareils ou pas ?', does: 'Dit à tous si un fil est pareil que son voisin, même si ce voisin est déjà coupé.' },
     lampe: { perso: true, name: 'Lampe', bref: 'combien de rouges ?', does: 'Dit à tous combien de fils rouges a un joueur.' },
     fusible: { name: 'Fusible de secours', bref: 'une vie de plus', does: 'Ajoute un fusible, donc une vie de plus pour l’équipe.' },
     pile: { name: 'Pile neuve', bref: 'recharge un outil', does: 'Recharge l’outil personnel d’un joueur : il peut resservir une fois.' }
@@ -40,8 +40,8 @@
   }
   const shuffle = (s, a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd(s) * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a };
   const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-  // Rang sur le râtelier : 5, puis vert « après 5 », puis rouge « entre 5 et 6 »
-  const rank = w => w.v + (w.k === 'g' ? .25 : w.k === 'r' ? .5 : 0);
+  // Rang sur le râtelier : 5, puis rouge « entre 5 et 6 »
+  const rank = w => w.v + (w.k === 'r' ? .5 : 0);
 
   // gear : l'outil personnel de chaque joueur (ou null) ; box : les outils mis dans la caisse commune
   function create(seed, level, gear, box = []) {
@@ -51,7 +51,6 @@
     const pool = [];
     for (const v of range(1, L.n)) for (let c = 0; c < COPIES; c++) pool.push({ k: 'b', v });
     if (L.red) { s.reds = shuffle(s, range(1, L.n - 1)).slice(0, L.red[1]); s.reds.slice(0, L.red[0]).forEach(v => pool.push({ k: 'r', v })); s.reds.sort((a, b) => a - b) }
-    shuffle(s, range(1, L.n)).slice(0, L.green || 0).forEach(v => pool.push({ k: 'g', v })); // jamais deux verts au même rang
     shuffle(s, pool);
     // À deux, chacun tient deux râteliers : sinon chacun déduirait tout le jeu de l'autre.
     const R = n === 2 ? 4 : n, first = Math.floor(rnd(s) * R);
@@ -96,7 +95,6 @@
   function miss(s, r, i, safe) { // renvoie vrai si la partie continue
     const w = s.racks[r].w[i];
     if (w.k === 'r' && !safe) { w.tag = 'r'; lose(s, 'red'); return }
-    if (w.k === 'g') w.cut = true; // le fil vert est gâché
     w.tag = tagOf(s, w);
     if (safe) return;
     if (--s.fuse <= 0) { s.fuse = 0; lose(s, 'fuse') }
@@ -121,26 +119,22 @@
       const o = blues(s, p).filter(o => o.w.v === a.v); o.forEach(x => cutWire(s, x.r, x.i));
       emit(s, unlock(s, { t: 'solo', by: p, v: a.v, at: o.map(x => [x.r, x.i]) })); endTurn(s); return '';
     }
-    if (a.t === 'cut' || a.t === 'green') {
+    if (a.t === 'cut') {
       if (!w || rack.p === p) return 'Choisis le fil d’un coéquipier.';
       if (w.cut) return 'Ce fil est déjà coupé.';
       if (w.tag === 'r') return 'Ce fil est rouge, n’y touche pas !';
-      const green = a.t === 'green';
-      if (green && !L.green) return 'Il n’y a pas de fil vert ici.';
-      const own = green ? null : blues(s, p).filter(o => o.w.v === a.v);
-      if (own && !own.length) return 'Tu dois avoir ce numéro toi aussi.';
-      const known = t => t != null && (green ? t !== 'g' : t === 'g' || t === 'r' || (typeof t === 'number' && t !== a.v) || (t === 'pair' && a.v % 2) || (t === 'impair' && !(a.v % 2)));
+      const own = blues(s, p).filter(o => o.w.v === a.v);
+      if (!own.length) return 'Tu dois avoir ce numéro toi aussi.';
+      const known = t => t != null && (t === 'r' || (typeof t === 'number' && t !== a.v) || (t === 'pair' && a.v % 2) || (t === 'impair' && !(a.v % 2)));
       const idx = [a.i];
       if (s.armed === 'pince') { const j = nextLive(rack, a.i); if (j < 0) return 'Il faut un fil voisin à droite.'; idx.push(j) }
       if (idx.every(i => known(rack.w[i].tag))) return 'L’étiquette dit autre chose.';
-      const hit = idx.find(i => green ? rack.w[i].k === 'g' : rack.w[i].k === 'b' && rack.w[i].v === a.v), safe = s.armed === 'gants';
-      const e = { t: a.t, by: p, r: a.r, i: a.i, i2: idx[1] ?? null, v: green ? null : a.v, ok: hit != null, safe, tool: s.armed };
+      const hit = idx.find(i => rack.w[i].k === 'b' && rack.w[i].v === a.v), safe = s.armed === 'gants';
+      const e = { t: a.t, by: p, r: a.r, i: a.i, i2: idx[1] ?? null, v: a.v, ok: hit != null, safe, tool: s.armed };
       if (hit != null) {
-        cutWire(s, a.r, hit); e.at = [[a.r, hit]];
-        if (green) s.fuse++;
-        else { const m = own.find(o => o.w.tag == null) || own[0]; cutWire(s, m.r, m.i); e.at.push([m.r, m.i]) } // garde le fil étiqueté : il reste utile aux autres
+        const m = own.find(o => o.w.tag == null) || own[0]; cutWire(s, a.r, hit); cutWire(s, m.r, m.i); e.at = [[a.r, hit], [m.r, m.i]]; // garde le fil étiqueté : il reste utile aux autres
       } else {
-        if (!green) { const k = s.know[p][a.v]; if (!k) s.know[p][a.v] = { n: 1, exact: false } }
+        if (!s.know[p][a.v]) s.know[p][a.v] = { n: 1, exact: false };
         // à la pince, on touche d'abord un fil qui n'est pas rouge
         const i = idx.find(i => rack.w[i].k !== 'r' && rack.w[i].tag == null) ?? idx.find(i => rack.w[i].k !== 'r') ?? a.i;
         miss(s, a.r, i, safe); e.at = [[a.r, i]]; e.tag = rack.w[i].tag;
@@ -165,9 +159,10 @@
         if (!Number.isInteger(a.v) || a.v < 1 || a.v > L.n || !left(s, a.v)) return 'Choisis un numéro encore en jeu.';
         e.v = a.v; e.n = s.know.map((k, q) => { const n = blues(s, q).filter(o => o.w.v === a.v).length; k[a.v] = { n, exact: true }; return n });
       } else if (g === 'stetho') {
-        const j = w && !w.cut ? nextLive(rack, a.i) : -1; if (j < 0) return 'Choisis un fil qui a un voisin à droite.';
+        if (!w || w.cut) return 'Choisis un fil qui n’est pas coupé.';
+        const j = a.i + (a.v === -1 ? -1 : 1); if (!rack.w[j]) return 'Il n’y a pas de fil de ce côté.'; // le voisin collé, coupé ou non
         const x = rack.w[j], same = x.k === w.k && (w.k !== 'b' || x.v === w.v);
-        rack.links.push({ a: a.i, b: j, same }); Object.assign(e, { r: a.r, i: a.i, i2: j, same, at: [[a.r, a.i], [a.r, j]] });
+        rack.links.push({ a: Math.min(a.i, j), b: Math.max(a.i, j), same }); Object.assign(e, { r: a.r, i: a.i, i2: j, same, at: [[a.r, a.i], [a.r, j]] });
       } else if (g === 'lampe') {
         if (!Number.isInteger(a.p) || a.p < 0 || a.p >= s.n || a.p === p) return 'Choisis un coéquipier.';
         e.p = a.p; e.n = s.redCount[a.p] = live(s, a.p).filter(o => o.w.k === 'r').length;
@@ -192,29 +187,29 @@
   // Chances de chaque fil caché : compte les râteliers triés compatibles avec ce qui est visible.
   function odds(v) {
     const L = LEVELS[v.level], cats = [];
-    for (const x of range(1, L.n)) { cats.push({ k: 'b', v: x, pool: COPIES }); if (L.green) cats.push({ k: 'g', v: x, pool: 0 }); if (v.reds.includes(x)) cats.push({ k: 'r', v: x, pool: 1 }) }
+    for (const x of range(1, L.n)) { cats.push({ k: 'b', v: x, pool: COPIES }); if (v.reds.includes(x)) cats.push({ k: 'r', v: x, pool: 1 }) }
     const known = w => w.k ? w : typeof w.tag === 'number' ? { k: 'b', v: w.tag } : null;
-    let reds = L.red ? L.red[0] : 0, greens = L.green || 0;
+    let reds = L.red ? L.red[0] : 0;
     for (const r of v.racks) for (const w of r.w) {
       const q = known(w); if (q?.k === 'b') cats.find(c => c.k === 'b' && c.v === q.v).pool--;
-      if (q?.k === 'r' || (!q && w.tag === 'r')) reds--; if (q?.k === 'g' || (!q && w.tag === 'g')) greens--;
+      if (q?.k === 'r' || (!q && w.tag === 'r')) reds--;
     }
-    const wR = reds > 0 ? reds / v.reds.length : 0, wG = greens > 0 ? greens / L.n : 0;
-    const ways = (c, u) => c.k === 'b' ? C(c.pool, u) : u === 0 ? 1 : u === 1 ? (c.k === 'r' ? wR : wG) : 0;
-    const fits = (w, c) => { const q = known(w); if (q) return q.k === c.k && (q.v == null || q.v === c.v); if (w.tag === 'r' || w.tag === 'g') return c.k === w.tag; if (w.tag === 'pair' || w.tag === 'impair') return c.k === 'b' && (c.v % 2 ? 'impair' : 'pair') === w.tag; return true };
-    const fixed = w => !!known(w) || w.tag === 'r' || w.tag === 'g';
+    const wR = reds > 0 ? reds / v.reds.length : 0;
+    const ways = (c, u) => c.k === 'b' ? C(c.pool, u) : u === 0 ? 1 : u === 1 ? wR : 0;
+    const fits = (w, c) => { const q = known(w); if (q) return q.k === c.k && (q.v == null || q.v === c.v); if (w.tag === 'r') return c.k === 'r'; if (w.tag === 'pair' || w.tag === 'impair') return c.k === 'b' && (c.v % 2 ? 'impair' : 'pair') === w.tag; return true };
+    const fixed = w => !!known(w) || w.tag === 'r';
     return v.racks.map(r => {
       if (r.p === v.you) return null;
       const n = r.w.length, one = v.racks.filter(x => x.p === r.p).length === 1, K = cats.length;
       const run = (c, i, m) => { let u = 0, alive = 0; for (let j = i; j < i + m; j++) { if (!fits(r.w[j], c)) return 0; if (!fixed(r.w[j])) u++; if (!r.w[j].cut) alive++ } const q = one && c.k === 'b' && v.know[r.p][c.v]; if (q && (q.exact ? alive !== q.n : alive < q.n)) return 0; return ways(c, u) };
       const F = Array.from({ length: K + 1 }, () => new Array(n + 1).fill(0)), B = F.map(a => a.slice()); F[0][0] = 1; B[K][n] = 1;
-      const lim = c => c.k === 'b' ? COPIES : 2;
+      const lim = c => c.k === 'b' ? COPIES : 1;
       for (let k = 0; k < K; k++) for (let i = 0; i <= n; i++) if (F[k][i]) for (let m = 0; m <= lim(cats[k]) && i + m <= n; m++) F[k + 1][i + m] += F[k][i] * run(cats[k], i, m);
       for (let k = K - 1; k >= 0; k--) for (let i = 0; i <= n; i++) for (let m = 0; m <= lim(cats[k]) && i + m <= n; m++) if (B[k + 1][i + m]) B[k][i] += B[k + 1][i + m] * run(cats[k], i, m);
-      const Z = F[K][n], out = r.w.map(() => ({ r: 0, g: 0, b: {} }));
+      const Z = F[K][n], out = r.w.map(() => ({ r: 0, b: {} }));
       if (Z > 0) for (let k = 0; k < K; k++) for (let i = 0; i < n; i++) if (F[k][i]) for (let m = 1; m <= lim(cats[k]) && i + m <= n; m++) {
         const q = F[k][i] * run(cats[k], i, m) * B[k + 1][i + m] / Z; if (!q) continue;
-        for (let j = i; j < i + m; j++) if (cats[k].k === 'b') out[j].b[cats[k].v] = (out[j].b[cats[k].v] || 0) + q; else out[j][cats[k].k] += q;
+        for (let j = i; j < i + m; j++) if (cats[k].k === 'b') out[j].b[cats[k].v] = (out[j].b[cats[k].v] || 0) + q; else out[j].r += q;
       }
       return out;
     });
@@ -239,14 +234,13 @@
           const risk = double ? q.r * o[j].r : q.r, score = P - (safe ? 0 : risk * 4);
           if (!top || score > top.score) top = { score, P, risk, a: { t: 'cut', r, i, v: x } };
         }
-        if (q.g > .9 && (!top || top.score < .8)) top = { score: .8, P: q.g, risk: 0, a: { t: 'green', r, i } };
       }));
       return top;
     };
     const m = best(pincer) || best(false);
     if (!m) { // ne devrait pas arriver : plutôt un coup au hasard qu'une partie bloquée
       for (const [r, k] of v.racks.entries()) if (k.p !== p) for (const [i, w] of k.w.entries()) if (!w.cut && w.tag !== 'r' && (!pincer || nextLive(k, i) >= 0)) for (const x of vals) if (w.tag == null || w.tag === x || w.tag === (x % 2 ? 'impair' : 'pair')) return { t: 'cut', r, i, v: x };
-      return { t: 'green', ...v.racks.flatMap((k, r) => k.p === p ? [] : k.w.map((w, i) => ({ r, i, w })).filter(o => !o.w.cut && o.w.tag !== 'r').map(({ r, i }) => ({ r, i })))[0] };
+      return { t: 'cut', v: vals[0], ...v.racks.flatMap((k, r) => k.p === p ? [] : k.w.map((w, i) => ({ r, i, w })).filter(o => !o.w.cut && o.w.tag !== 'r').map(({ r, i }) => ({ r, i })))[0] };
     }
     if (m.P < .6 && !v.armed) {
       if (has('radio') && m.a.v && !v.know.some(k => k[m.a.v]?.exact)) return { ...has('radio'), v: m.a.v };
