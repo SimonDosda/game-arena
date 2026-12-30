@@ -3,7 +3,7 @@
 <title>Pas le rouge !</title>
 <link rel="icon" href="icone.svg">
 <meta name="theme-color" content="#ff9d2e">
-<meta name="description" content="Jeu coopératif en ligne, de 2 à 5 joueurs : désamorcez ensemble des bombes d’artifice en coupant les bons fils, sans toucher au rouge.">
+<meta name="description" content="Jeu coopératif en ligne, à 4 ou 5 joueurs : désamorcez ensemble des bombes d’artifice en coupant les bons fils, sans toucher au rouge.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Lilita+One&display=swap">
 <style>
@@ -202,7 +202,7 @@ dialog{border:4px solid var(--k);border-radius:24px;background:#fff;color:var(--
 <script>
 {
 const S=Sim,R=Room,B=Bombe,$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const VERSION='5.2';
+const VERSION='5.3';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');   // les prénoms viennent du réseau
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('pas-le-rouge-'+k));v===null?localStorage.removeItem('pas-le-rouge-'+k):localStorage.setItem('pas-le-rouge-'+k,JSON.stringify(v))}catch{return null}};
 const tab=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem('pas-le-rouge-'+k);v===null?sessionStorage.removeItem('pas-le-rouge-'+k):sessionStorage.setItem('pas-le-rouge-'+k,v)}catch{return null}};
@@ -277,7 +277,7 @@ function hostDo(a,d){
  if(a==='level')room.level=d;
  if(a==='opt')R.opt(room,d.r,d.v);
  if(a==='start'){R.start(room,room.level,crypto.getRandomValues(new Uint32Array(1))[0])}
- if(a==='next'){R.lobby(room);room.level=Math.min(S.LEVELS.length-1,room.level+1);reseat();if(room.seats.length>1)return hostDo('start')}
+ if(a==='next'){R.lobby(room);room.level=Math.min(S.LEVELS.length-1,room.level+1);reseat();if(room.seats.length>=S.MINP)return hostDo('start')}
  if(a==='lobby'){R.lobby(room);reseat()}
  if(a==='sub')R.sub(room,d);
  push()}
@@ -394,7 +394,7 @@ function lobby(){
  const n=V.seats.length,me=V.seats[V.you],l=L(),off=host()?'':'disabled style="opacity:1"';
  return`<div class="lob"><div class="top"><h2>Salon</h2>${btn('rules','Règles')}${btn('quit','Quitter')}</div><div class="col">
  <section class="card code"><div class="row">${B.svg('calme')}<div class="grow"><p class="dim">Code à donner aux autres</p><p class="big">${esc(V.code)}</p></div>${location.protocol==='file:'?'':btn('share','Inviter','go')}</div></section>
- <section class="card"><h3>Joueurs, ${n} sur ${S.MAXP}</h3><ul class="seats">${V.seats.map((s,i)=>`<li>${face(i,s.on?'malin':'suie')}<span class="n">${esc(s.name)}${i===V.you?' (toi)':i?'':' (hôte)'}<small>${[s.bot?'robot':'',s.tool?S.GEAR[s.tool].name:'',s.on?'':'déconnecté'].filter(Boolean).join(' · ')}</small></span>${host()&&i?btn('kick','Retirer','link',`data-v="${i}" aria-label="Retirer ${esc(s.name)}"`):''}</li>`).join('')}</ul><p class="row vies">${Array(n).fill(FUSIBLE(true)).join('')}<span><b>${n} fusible${n>1?'s':''}</b> : vos vies, une par joueur. Chaque erreur en grille un.</span></p>${host()&&n<S.MAXP?btn('bot','Ajouter un panda robot'):''}</section>
+ <section class="card"><h3>Joueurs : ${n}${n<S.MINP?`, il en faut ${S.MINP} ou ${S.MAXP}`:` sur ${S.MAXP}`}</h3><ul class="seats">${V.seats.map((s,i)=>`<li>${face(i,s.on?'malin':'suie')}<span class="n">${esc(s.name)}${i===V.you?' (toi)':i?'':' (hôte)'}<small>${[s.bot?'robot':'',s.tool?S.GEAR[s.tool].name:'',s.on?'':'déconnecté'].filter(Boolean).join(' · ')}</small></span>${host()&&i?btn('kick','Retirer','link',`data-v="${i}" aria-label="Retirer ${esc(s.name)}"`):''}</li>`).join('')}</ul><p class="row vies">${Array(Math.max(n,S.MINP)).fill(FUSIBLE(true)).join('')}<span><b>${Math.max(n,S.MINP)} fusibles</b> : vos vies, une par joueur. Chaque erreur en grille un.</span></p>${host()&&n<S.MAXP?btn('bot','Ajouter un panda robot'):''}</section>
  <section class="card"><h3>Se voir et s’entendre</h3><div class="row">${avBtns(true)}</div><p class="dim">Éteints tant que tu ne les allumes pas. Tout le salon te verra ou t’entendra. Si vous êtes dans la même pièce, laissez les micros coupés.</p></section>
  </div><div class="col"><section class="card"><h3>Équipement</h3>${host()?'':'<p class="dim">Réglé par l’hôte.</p>'}
  <h4>Outil de chacun</h4><div class="row seg">${[['pince','Pince double pour tous'],['choix','Chacun choisit'],['aucun','Aucun']].map(([k,n])=>host()||V.opts.perso===k?btn('opt',n,'',`data-r="perso" data-v="${k}" aria-pressed="${V.opts.perso===k}" ${off}`):'').join('')}</div>
@@ -403,13 +403,13 @@ function lobby(){
  <div class="gears petits">${Object.entries(S.GEAR).filter(([k])=>host()||V.opts.box.includes(k)).map(([k,g])=>`<button data-do="opt" data-r="box" data-v="${k}" aria-pressed="${V.opts.box.includes(k)}" title="${g.does}" ${off}>${I(IC[k])}<span><b>${g.name}</b><small>${g.does}</small><small class="bref">${g.bref}</small></span></button>`).join('')||'<p>La caisse est vide.</p>'}</div>
  ${host()?`<div class="row">${btn('opt','Tout mettre','','data-r="box" data-v="tout"')}${btn('opt','Tout enlever','','data-r="box" data-v="rien"')}</div>`:''}</section>
  <section class="card"><h3>${host()?'Choisis la bombe':'Bombe choisie par l’hôte'}</h3><div class="levels">${S.LEVELS.map((x,i)=>host()||i===V.level?`<button data-do="level" data-v="${i}" aria-pressed="${i===V.level}" ${host()?'':'disabled style="opacity:1"'}><i>${i+1}</i><span><b>${x.name}</b>${V.done.includes(i)?' · réussie':''}<small>${x.tip}</small></span></button>`:'').join('')}</div></section></div>
- <div class="stick">${host()?btn('start',n<2?'Il faut au moins 2 joueurs':'Désamorcer « '+l.name+' »','go',n<2?'disabled':''):'<p>L’hôte lance la partie quand tout le monde est prêt.</p>'}</div></div>`}
+ <div class="stick">${host()?btn('start',n<S.MINP?`Il manque ${S.MINP-n} joueur${S.MINP-n>1?'s':''} (ou robot${S.MINP-n>1?'s':''})`:'Désamorcer « '+l.name+' »','go',n<S.MINP?'disabled':''):'<p>L’hôte lance la partie quand tout le monde est prêt.</p>'}</div></div>`}
 
 function home(){
  const old=store('salon'),re=old?.room?.v===2&&Date.now()-old.at<864e5?old.room:null,h=hash();
  if(busy)return`<div class="home"><header>${B.scene()}${TITLE}<p role="status">${esc(busy)}</p></header>${btn('quit','Annuler')}</div>`;
  if(offers)return`<div class="home"><header>${B.scene()}${TITLE}</header><section class="card"><p role="status">${esc(offers.why)}</p>${(offers.seats||[]).map(s=>btn('take','Reprendre la place de '+esc(s.name),'go',`data-v="${+s.i}"`)).join('')}${btn('quit','Quitter')}</section></div>`;
- return`<div class="home"><header>${B.scene()}${TITLE}<p>Une bande de pandas, une bombe morte de trouille. Coupez les bons fils avant qu’elle craque. De 2 à 5 joueurs, chacun sur son écran.</p></header>
+ return`<div class="home"><header>${B.scene()}${TITLE}<p>Une bande de pandas, une bombe morte de trouille. Coupez les bons fils avant qu’elle craque. À 4 ou 5 joueurs, chacun sur son écran.</p></header>
  <form class="card" id="f">${err?`<p role="alert" class="alert">${esc(err)}</p>`:''}<label>Ton prénom<input id="name" maxlength="14" autocomplete="given-name" value="${esc(store('nom')||'')}"></label>
  <div class="join"><label>Code du salon<input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(h||'')}"></label><button class="${h?'go':''}" data-do="join" type="submit">Rejoindre</button></div>
  <button type="button" class="${h?'':'go '}bigbtn" data-do="create">Créer un salon</button>${re?`<button type="button" data-do="resume">Reprendre le salon ${esc(re.code)}</button>`:''}</form>
@@ -423,7 +423,7 @@ function render(){
  const w=!V?'accueil':V.phase==='lobby'?'salon':!suspens&&['won','lost'].includes(V.g.phase)?'fin':mode==='etiquette'?'etiquette':V.g.phase==='hint'?'indice':'jeu';if(w!==where){if(!(where==='etiquette'&&w==='jeu'))scrollTo(0,0);where=w}
  Visio.paint();$('net').hidden=!status;$('net').textContent=status}
 
-const RULES=`<h2>Comment on joue</h2><p>Vous êtes une équipe. Coupez tous les fils numérotés et la bombe est désamorcée.</p>
+const RULES=`<h2>Comment on joue</h2><p>Vous êtes une équipe de 4 ou 5. Des pandas robots peuvent compléter. Coupez tous les fils numérotés et la bombe est désamorcée.</p>
 <h3>Les fils</h3><p>Les numéros vont de 1 à 12, chacun en quatre exemplaires répartis entre vous. Tu vois tes fils, pas ceux des autres. Ils sont <b>rangés du plus petit au plus grand</b> : c’est la clé pour deviner.</p>
 <h3>À ton tour</h3><ul><li>Touche un fil chez un coéquipier et annonce son numéro. Tu dois avoir ce numéro toi aussi.</li><li>Bien vu : son fil et le tien sont coupés.</li><li>Raté : un fusible grille, et le fil reçoit une étiquette avec son vrai numéro. Tout le monde sait aussi que tu as le numéro annoncé.</li><li>Si tu as tous les exemplaires restants d’un numéro, coupe-les seul, sans risque.</li></ul>
 <h3>Les fusibles, vos vies</h3><p>L’équipe commence avec <b>un fusible par joueur</b>. Chaque erreur en grille un. Quand le dernier grille, la bombe explose. Un fil vert ou le fusible de secours en ajoute un, et les gants évitent d’en griller un.</p>
@@ -457,7 +457,7 @@ const DO={
 };
 DO.opt=d=>host()&&hostDo('opt',d);
 for(const a of['bot','kick','level','start','next','lobby','sub'])DO[a]=d=>{$('dlg').close();if(host())hostDo(a,d.v==null?null:+d.v)};
-DO.again=()=>host()&&(R.lobby(room),reseat(),room.seats.length>1?hostDo('start'):push());
+DO.again=()=>host()&&(R.lobby(room),reseat(),room.seats.length>=S.MINP?hostDo('start'):push());
 const outil=a=>send({t:'gear',...(via==null?{}:{b:via}),...a});
 const saveName=()=>store('nom',R.clean($('name').value));
 addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b||b.disabled)return;e.preventDefault();DO[b.dataset.do]?.(b.dataset)});

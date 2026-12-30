@@ -11,7 +11,8 @@ let k = 0; while (['hint', 'play'].includes(r.s.phase)) { let i = R.botUp(r); if
 A.equal(R.hello(r, T(1), ''), 1); A(!r.seats[1].sub && r.seats[1].on); R.gone(r, T(1)); A.equal(R.take(r, T(8), 1), 1); A.equal(R.hello(r, T(1), 'Ancien'), -1);
 R.gone(r, T(8)); R.lobby(r); A.equal(r.seats.length, 3); A.equal(r.s, null); 
 // Un salon enregistré avant le retrait d'un outil se reprend sans lui
-{ const o = R.create('ABCD', T(0), 'Ana'); R.addBot(o); R.addBot(o); R.start(o, 0, 3); o.opts.box.push('thermo'); o.seats[1].gear = 'thermo'; o.s.gear[1] = 'thermo'; o.s.box.push({ g: 'thermo', v: 4, open: true, used: false }); o.s.ev = { id: 1, t: 'gear', g: 'thermo', by: 1 }; o.s.log = [o.s.ev];
-  const q = R.clear(JSON.parse(JSON.stringify(o))); A(!JSON.stringify(R.view(q, 0)).includes('thermo')); A(Sim.GEAR[q.seats[1].gear]); A.equal(new Set(q.seats.map(s => s.gear)).size, 3); A.equal(q.s.ev, null);
+{ const o = R.create('ABCD', T(0), 'Ana'); R.addBot(o); R.addBot(o); R.start(o, 0, 3); A.equal(o.phase, 'lobby'); R.addBot(o); R.start(o, 0, 3); A.equal(o.phase, 'play'); // quatre au minimum
+  o.opts.box.push('thermo'); o.seats[1].gear = 'thermo'; o.s.gear[1] = 'thermo'; o.s.box.push({ g: 'thermo', v: 4, open: true, used: false }); o.s.ev = { id: 1, t: 'gear', g: 'thermo', by: 1 }; o.s.log = [o.s.ev];
+  const q = R.clear(JSON.parse(JSON.stringify(o))); A(!JSON.stringify(R.view(q, 0)).includes('thermo')); A(Sim.GEAR[q.seats[1].gear]); A.equal(new Set(q.seats.map(s => s.gear)).size, 4); A.equal(q.s.ev, null);
   let n = 0; while (['hint', 'play'].includes(q.s.phase)) { const i = Math.max(0, R.botUp(q)); A.equal(R.act(q, i, Sim.bot(Sim.view(q.s, i))), ''); A(++n < 300) } }
 console.log('salon ok');

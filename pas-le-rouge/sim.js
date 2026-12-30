@@ -1,7 +1,7 @@
 // Règles pures : aucune référence à l'affichage ni au réseau. L'état est du JSON simple.
 // L'hôte garde l'état complet ; chaque joueur ne reçoit que view(s, place), sans les fils cachés des autres.
 (function (root) {
-  const COPIES = 4, MAXP = 5;
+  const COPIES = 4, MINP = 4, MAXP = 5; // le salon demande MINP places prises (robots compris) ; le moteur, lui, accepte dès 2
 
   // Une bombe : n = fils numérotés de 1 à n (4 de chaque), red = [fils rouges posés, emplacements possibles],
   // green = fils verts, moves = tours de marge (voir movesFor),
@@ -255,5 +255,5 @@
     return m.a;
   }
 
-  root.Sim = { COPIES, MAXP, LEVELS, GEAR, create, act, view, bot, odds, left, movesFor, nextLive };
+  root.Sim = { COPIES, MINP, MAXP, LEVELS, GEAR, create, act, view, bot, odds, left, movesFor, nextLive };
 })(typeof window === 'undefined' ? globalThis : window);

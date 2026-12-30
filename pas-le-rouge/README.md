@@ -1,6 +1,6 @@
 # Pas le rouge !
 
-Jeu coopératif en ligne, de 2 à 5 joueurs : chacun tient des fils que les autres ne voient pas, et l'équipe doit couper toutes les paires sans toucher au fil rouge. Dix bombes d'artifice, de plus en plus coriaces, et mortes de trouille.
+Jeu coopératif en ligne, à 4 ou 5 joueurs : chacun tient des fils que les autres ne voient pas, et l'équipe doit couper toutes les paires sans toucher au fil rouge. Dix bombes d'artifice, de plus en plus coriaces, et mortes de trouille.
 
 L'un crée un salon et donne le code (ou le lien) aux autres. Chaque joueur a son panda, et des pandas robots peuvent compléter l'équipe.
 

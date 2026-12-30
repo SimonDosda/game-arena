@@ -42,7 +42,7 @@
   function addBot(r) { if (r.phase === 'lobby' && r.seats.length < S.MAXP) r.seats.push({ id: null, name: uniq(r, BOTS.find(b => !r.seats.some(s => s.name === b))), bot: true, sub: false, on: true, gear: freeGear(r), look: freeLook(r) }) }
   const kick = (r, i) => { if (r.phase === 'lobby' && i > 0) r.seats.splice(i, 1) };
   const sub = (r, i) => { const s = r.seats[i]; if (r.phase === 'play' && s && !s.on) s.sub = true };
-  function start(r, level, seed) { if (r.seats.length < 2 || !S.LEVELS[level]) return; r.level = level; r.s = S.create(seed, level, r.seats.map(s => toolOf(r, s)), r.opts.box.filter(g => g !== 'pile' || r.opts.perso !== 'aucun')); r.phase = 'play' }
+  function start(r, level, seed) { if (r.seats.length < S.MINP || !S.LEVELS[level]) return; r.level = level; r.s = S.create(seed, level, r.seats.map(s => toolOf(r, s)), r.opts.box.filter(g => g !== 'pile' || r.opts.perso !== 'aucun')); r.phase = 'play' }
   function lobby(r) { r.phase = 'lobby'; r.s = null; r.seats = r.seats.filter((s, i) => !i || s.bot || s.on) }
   function act(r, i, a) { if (r.phase !== 'play') return 'La partie n’est pas en cours.'; const e = S.act(r.s, i, a); if (r.s.phase === 'won' && !r.done.includes(r.level)) r.done.push(r.level); return e }
   // Le prochain robot qui doit agir, ou -1

@@ -3,7 +3,7 @@ const { Worker, isMainThread, parentPort, workerData } = require('worker_threads
 require('../sim.js'); const S = Sim, N = +process.argv[2] || 200, BOX = process.argv[3] === 'sans' ? [] : Object.keys(S.GEAR).filter(g => g !== 'pince');
 function run({ level, N }) {
   const row = { bombe: S.LEVELS[level].name };
-  for (const n of [2, 3, 4, 5]) {
+  for (const n of [4, 5]) {
     let won = 0; const why = {};
     for (let seed = 1; seed <= N; seed++) {
       const s = S.create(seed * 7919 + level, level, Array(n).fill('pince'), BOX); let k = 0;
