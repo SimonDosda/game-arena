@@ -28,6 +28,12 @@ const make = (level, gear, ...racks) => { const s = S.create(1, level, gear); s.
     A(S.view(s, p).solo.length || s.racks.some(r => r.p !== p && r.w.some(w => !w.cut && w.k === 'b' && own.some(o => o.v === w.v))));
   }); console.log('jamais bloqué');
 }
+{ // le fil montré au début garde sa marque chez tout le monde, même coupé
+  for (let seed = 1; seed <= 20; seed++) play(seed, seed % 10, 4 + seed % 2, s => {
+    if (s.phase !== 'play' || S.LEVELS[s.level].dark) return;
+    for (let p = 0; p < s.n; p++) for (let q = 0; q < s.n; q++) A.equal(S.view(s, p).racks.filter(r => r.p === q).flatMap(r => r.w).filter(w => w.first).length, 1);
+  }); console.log('fil du début ok');
+}
 { // coupe réussie, ratée, rouge
   const mk = (g = 'gants') => make(3, [g, 'pince', 'radio'], [0, 1, 1, 2, 5], [1, 1, 2, 'r2', 'g3', 5], [2, 1, 2, 2, 5, 5]);
   let s = mk(), f = s.fuse; A.equal(S.act(s, 0, { t: 'cut', r: 1, i: 0, v: 1 }), ''); A(s.racks[1].w[0].cut && s.racks[0].w[0].cut && !s.racks[0].w[1].cut); A.equal(s.fuse, f); A.equal(s.turn, 1);

@@ -89,6 +89,7 @@ ul{list-style:none;margin:0;padding:0}
 .w.b{--c:var(--teal)}.w.r{--c:var(--red)}.w.g{--c:var(--green)}
 .w .seen{position:absolute;top:5px;right:-1px;background:var(--gold);border:2px solid var(--k);border-radius:7px;font-size:11px;line-height:1;padding:2px 3px;font-weight:600;transform:rotate(8deg)}
 .w.cut::before{opacity:.38;-webkit-mask:linear-gradient(#000 24%,#0000 24% 76%,#000 76%);mask:linear-gradient(#000 24%,#0000 24% 76%,#000 76%)}.w.cut b{background:none;border-color:transparent;color:#8d82a0}.w.cut b svg{opacity:.5}
+.w.un.cut b{background:var(--gold);border-color:#8d82a0;color:var(--k)}.w .oeil{position:absolute;z-index:1;left:50%;top:-6px;width:calc(var(--b,32px)*.78);translate:-50% 0;pointer-events:none}.w .oeil svg{display:block;width:100%;height:auto}.mine .w .oeil{top:-3px}
 .w:disabled{opacity:1}
 @media(hover:hover){button.w:not(:disabled):hover{background:var(--cream)}button.w:not(:disabled):hover b{transform:scale(1.1)}}
 .w.sel{background:var(--gold)!important}.w .lk{position:absolute;bottom:3px;z-index:1;width:21px;height:21px;border-radius:50%;background:var(--k);color:#fff;font-size:15px;line-height:21px;font-weight:600}.w .lk.a{right:-11px}.w .lk.z{left:-11px}
@@ -203,7 +204,7 @@ dialog{border:4px solid var(--k);border-radius:24px;background:#fff;color:var(--
 <script>
 {
 const S=Sim,R=Room,B=Bombe,$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const VERSION='5.4';
+const VERSION='5.5';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');   // les prénoms viennent du réseau
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('pas-le-rouge-'+k));v===null?localStorage.removeItem('pas-le-rouge-'+k):localStorage.setItem('pas-le-rouge-'+k,JSON.stringify(v))}catch{return null}};
 const tab=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem('pas-le-rouge-'+k);v===null?sessionStorage.removeItem('pas-le-rouge-'+k):sessionStorage.setItem('pas-le-rouge-'+k,v)}catch{return null}};
@@ -220,6 +221,7 @@ const IC={gants:'<path fill="#ffc22e" stroke="#2a1a3e" stroke-width="1.600" stro
  lampe:'<path fill="#ffd873" d="M12 9 23 2v20l-11-7z"/><path fill="#19a7a8" stroke="#2a1a3e" stroke-width="1.600" stroke-linejoin="round" d="M1 9.500h8L13 7v10l-4-2.500H1z"/>'};
 Object.assign(IC,{fusible:'<path fill="#fff6c9" stroke="#2a1a3e" stroke-width="1.800" d="M7 6h10v12H7z"/><path fill="none" stroke="#e8352b" stroke-width="2.200" stroke-linecap="round" d="M12 7c-3 3 3 6 0 10"/><path fill="#ffc22e" stroke="#2a1a3e" stroke-width="1.800" stroke-linejoin="round" d="M6 1.500h12V7H6zM6 17h12v5.500H6z"/>',
  pile:'<path fill="#2a1a3e" d="M9.500 1h5v3h-5z"/><rect x="6" y="3.500" width="12" height="19" rx="2.500" fill="#4fae3a" stroke="#2a1a3e" stroke-width="1.800"/><path fill="#ffe066" stroke="#2a1a3e" stroke-width="1.200" stroke-linejoin="round" d="m13 7-4.500 7H12l-1 5 4.500-7H12z"/>'});
+const OEIL='<path fill="#fff" stroke="#2a1a3e" stroke-width="2.600" stroke-linejoin="round" d="M1.500 12Q12-1 22.500 12 12 25 1.500 12z"/><circle cx="12" cy="12" r="4.200" fill="#2a1a3e"/>';
 const LOCK='<rect x="4" y="10" width="16" height="12" rx="3" fill="#ffc22e" stroke="#2a1a3e" stroke-width="2.400"/><path fill="none" stroke="#2a1a3e" stroke-width="2.800" d="M8 10V7a4 4 0 0 1 8 0v3"/>';
 // Un fusible, c'est une vie : intact, ou grillé
 const FUSIBLE=on=>I(`<rect x="3" y="6" width="12" height="18" fill="${on?'#fff6c9':'#6b5c80'}" stroke="#2a1a3e" stroke-width="2"/>${on?'<path fill="none" stroke="#e8352b" stroke-width="2.400" stroke-linecap="round" d="M9 7c-4 4 4 5 0 8s4 4 0 8"/>':'<path fill="none" stroke="#2a1a3e" stroke-width="2.200" stroke-linecap="round" d="M9 7c-2 2-1 3 0 4M9 23c2-2 1-3 0-4"/>'}<path fill="${on?'#ffc22e':'#a99fb9'}" stroke="#2a1a3e" stroke-width="2" stroke-linejoin="round" d="M2 1.500h14V8H2zM2 22h14v6.500H2z"/>${on?'':'<path stroke="#e8352b" stroke-width="3.200" stroke-linecap="round" d="m3 9 12 12M15 9 3 21"/>'}`,'0 0 18 30');
@@ -345,7 +347,7 @@ function wire(g,r,i,can){
  const pair=(mode==='stetho'||g.armed==='pince')&&sel&&sel.r===r?S.nextLive(k,sel.i):-1,on=sel&&sel.r===r&&(sel.i===i||pair===i);
  const face=w.k==='r'||t==='r'?I(SPARK):w.k==='g'||t==='g'?I(PLUS):w.v??t??'?',plate=!w.k&&t!=null;
  const lk=k.links.map(l=>w.cut?'':l.a===i?`<span class="lk a">${l.same?'=':'≠'}</span>`:l.b===i&&l.b!==l.a+1?`<span class="lk z">${l.same?'=':'≠'}</span>`:'').join('');
- return`<button class="w ${c}${w.cut?' cut':''}${on?' sel':''}${fl}" ${fl?`style="--t:-${Math.round(el)}ms"`:''} data-do="wire" data-r="${r}" data-i="${i}" ${can&&!w.cut?'':'disabled'} aria-label="Fil ${i+1} : ${wName(w,t)}${w.cut?', coupé':''}${me&&t!=null&&!w.cut?', montré à tous':''}"><b class="${plate?'tag':''}${String(face).length>3&&plate&&typeof t==='string'&&t.length>1?' sm':''}">${face}</b>${me&&t!=null&&!w.cut?`<span class="seen">${t==='pair'||t==='impair'?t:'vu'}</span>`:''}${lk}</button>`}
+ return`<button class="w ${c}${w.cut?' cut':''}${w.first?' un':''}${on?' sel':''}${fl}" ${w.first?'title="Montré au début" ':''}${fl?`style="--t:-${Math.round(el)}ms"`:''} data-do="wire" data-r="${r}" data-i="${i}" ${can&&!w.cut?'':'disabled'} aria-label="Fil ${i+1} : ${wName(w,t)}${w.cut?', coupé':''}${w.first?', montré au début':me&&t!=null&&!w.cut?', montré à tous':''}"><b class="${plate||w.first?'tag':''}${String(face).length>3&&plate&&typeof t==='string'&&t.length>1?' sm':''}">${face}</b>${me&&t!=null&&!w.cut&&(!w.first||typeof t==='string')?`<span class="seen">${typeof t==='string'?t:'vu'}</span>`:w.first?`<span class="oeil">${I(OEIL,'0 3 24 18')}</span>`:''}${lk}</button>`}
 function canPick(g,p){ // quels râteliers répondent au doigt en ce moment
  const me=p===g.you;if(g.phase==='hint')return me&&!g.hinted[p];if(g.phase!=='play'||g.turn!==g.you)return false;
  if(mode==='etiquette')return me;if(mode==='stetho')return true;if(mode)return false;return!me}
@@ -362,7 +364,7 @@ function panel(g){
  if(g.phase==='won'||g.phase==='lost')return`<p>${g.phase==='won'?'Tout est coupé…':'Oh oh…'}</p>`;
  if(g.phase==='hint'){
   if(g.hinted[g.you]){const w=g.hinted.map((h,i)=>h?'':esc(names(i))).filter(Boolean);return`<p>Indice donné. On attend ${w.join(', ')}.</p>`+absent(g)}
-  return sel?`<p>Montrer ce fil à tout le monde ?</p><div class="row">${btn('hint','Montrer ce '+g.racks[sel.r].w[sel.i].v,'go')}${no}</div>`:`<p>Choisis un de tes fils à montrer aux autres.</p><small>C’est ton seul indice gratuit${L().blur?'. L’étiquette dira juste pair ou impair':''}. Un numéro que tu as en double est souvent un bon choix.</small>`}
+  return sel?`<p>Montrer ce fil à tout le monde ?</p><div class="row">${btn('hint','Montrer ce '+g.racks[sel.r].w[sel.i].v,'go')}${no}</div>`:`<p>Choisis un de tes fils à montrer aux autres.</p><small>Il restera marqué d’un œil, même une fois coupé. C’est ton seul indice gratuit${L().blur?'. L’étiquette dira juste pair ou impair':''}. Un numéro que tu as en double est souvent un bon choix.</small>`}
  if(g.turn!==g.you)return`<p>C’est à ${esc(names(g.turn))} de jouer…</p>`+absent(g);
  if(mode==='radio')return quoi('radio','quel numéro ?')+`<div class="row">${g.left.map((n,i)=>n?btn('radio',i+1,'num',`data-v="${i+1}"`):'').join('')}${no}</div>`;
  if(mode==='lampe')return quoi('lampe','quel joueur ?')+`<div class="row">${V.seats.map((s,i)=>i===g.you?'':btn('lampe',esc(s.name),'go',`data-v="${i}"`)).join('')}${no}</div>`;
@@ -427,7 +429,7 @@ function render(){
 
 const RULES=`<h2>Comment on joue</h2><p>Vous êtes une équipe de 4 ou 5. Des pandas robots peuvent compléter. Coupez tous les fils numérotés et la bombe est désamorcée.</p>
 <h3>Les fils</h3><p>Les numéros vont de 1 à 12, chacun en quatre exemplaires répartis entre vous. Tu vois tes fils, pas ceux des autres. Ils sont <b>rangés du plus petit au plus grand</b> : c’est la clé pour deviner.</p>
-<h3>À ton tour</h3><ul><li>Touche un fil chez un coéquipier et annonce son numéro. Tu dois avoir ce numéro toi aussi.</li><li>Bien vu : son fil et le tien sont coupés.</li><li>Raté : un fusible grille, et le fil reçoit une étiquette avec son vrai numéro. Tout le monde sait aussi que tu as le numéro annoncé.</li><li>Si tu as tous les exemplaires restants d’un numéro, coupe-les seul, sans risque.</li></ul>
+<h3>À ton tour</h3><ul><li>Touche un fil chez un coéquipier et annonce son numéro. Tu dois avoir ce numéro toi aussi.</li><li>Bien vu : son fil et le tien sont coupés.</li><li>Raté : un fusible grille, et le fil reçoit une étiquette avec son vrai numéro. Tout le monde sait aussi que tu as le numéro annoncé.</li><li>Le fil que chacun montre au début reste en jaune avec un petit <b>œil</b>, même une fois coupé : s’il l’a choisi, c’est souvent un indice.</li><li>Si tu as tous les exemplaires restants d’un numéro, coupe-les seul, sans risque.</li></ul>
 <h3>Les fusibles, vos vies</h3><p>L’équipe commence avec <b>un fusible par joueur</b>. Chaque erreur en grille un. Quand le dernier grille, la bombe explose. Un fil vert ou le fusible de secours en ajoute un, et les gants évitent d’en griller un.</p>
 <h3>Les fils spéciaux</h3><ul><li><b>Rouge</b> : le couper fait tout sauter. Les étoiles en haut montrent où il peut être rangé : une étoile entre 4 et 5, c’est entre les 4 et les 5. <b>Étoile pleine</b> : il y a un fil rouge, c’est sûr. <b>Étoile « ? »</b> : peut-être, car il y a plus d’étoiles que de fils rouges.</li><li><b>Vert</b> : annonce « vert » sur le bon fil pour gagner un fusible. Il est rangé n’importe où, et n’est pas obligatoire.</li></ul>
 <h3>Perdu si…</h3><p>vous coupez un fil rouge, votre dernier fusible grille, ou la mèche arrive au bout quand les tours sont comptés.</p>

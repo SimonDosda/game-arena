@@ -109,7 +109,7 @@
     if (a.t === 'hint') {
       if (s.phase !== 'hint' || s.hinted[p]) return 'Ton indice est déjà donné.';
       if (!w || rack.p !== p || w.k !== 'b') return 'Choisis un de tes fils numérotés.';
-      w.tag = tagOf(s, w); s.hinted[p] = true; emit(s, { t: 'hint', by: p, r: a.r, i: a.i, tag: w.tag });
+      w.tag = tagOf(s, w); w.first = true; s.hinted[p] = true; emit(s, { t: 'hint', by: p, r: a.r, i: a.i, tag: w.tag });
       if (s.hinted.every(Boolean)) s.phase = 'play';
       return '';
     }
@@ -183,7 +183,7 @@
     return {
       you: p, level: s.level, n: s.n, phase: s.phase, turn: s.turn, fuse: s.fuse, moves: s.moves, reds: s.reds, gear: s.gear, used: s.used, box: s.box, armed: s.armed, hinted: s.hinted, know: s.know, redCount: s.redCount, ev: s.ev, log: s.log.slice(-25), why: s.why,
       left: range(1, L.n).map(v => left(s, v)), solo: s.phase === 'play' ? soloOf(s, p) : [],
-      racks: s.racks.map(r => ({ p: r.p, links: r.links, w: r.w.map(w => r.p === p || over || w.cut ? { k: w.k, v: w.k === 'b' ? w.v : null, cut: w.cut, tag: w.tag } : { k: null, v: null, cut: false, tag: w.tag }) }))
+      racks: s.racks.map(r => ({ p: r.p, links: r.links, w: r.w.map(w => r.p === p || over || w.cut ? { k: w.k, v: w.k === 'b' ? w.v : null, cut: w.cut, tag: w.tag, first: !!w.first } : { k: null, v: null, cut: false, tag: w.tag, first: !!w.first }) }))
     };
   }
 
